@@ -30,6 +30,7 @@ Mobile app that collects the songs friends share in chat apps (WhatsApp first) i
 - One folder per deployable; specs beside their owner; all generated code committed; one Rust package until the Tauri core (ADR-0010).
 - A Song Item is one recording (ISRC level), not the song in any version (ADR-0011).
 - Installable web app first (React, TypeScript, Vite); Tauri wraps it later (ADR-0013).
+- The code is the mock-up: new states are drawn in a gallery page in `app/` from `DESIGN.md` tokens; Figma only mirrors it, code → Figma (ADR-0015).
 - Deferred on purpose for the prototype: authorization, token encryption, Tauri-specific features, Spotify Content expiry (until a Spotify User joins, ADR-0012). Not bugs.
 
 ## State of the code

@@ -1,6 +1,6 @@
 # Design
 
-Source: Figma file `xbD2AKVjev41Xr7IjNoe3s`, section "Feed" (97:97): Normal 86:2, Empty — First Run 97:2, Inbox Zero 97:21, extracted 2026-11-15. The file has no Figma variables: the token names below are ours, the values are Figma's. Where this file and Figma disagree, this file wins (gaps decided in `docs/progress.md` "Frontend"). Terms follow `GLOSSARY.md`.
+Source (history): Figma file `xbD2AKVjev41Xr7IjNoe3s`, section "Feed" (97:97): Normal 86:2, Empty — First Run 97:2, Inbox Zero 97:21, extracted 2026-11-15. The file has no Figma variables: the token names below are ours, the values are Figma's. This file wins over Figma; new states are drawn in the `app/` gallery, and Figma only mirrors the code (ADR-0015). Gaps decided in `docs/progress.md` "Frontend". Terms follow `GLOSSARY.md`.
 
 Mobile first, designed at 390×844. Dark theme only for the prototype.
 
