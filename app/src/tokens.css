@@ -1,0 +1,91 @@
+/* DESIGN.md tokens as CSS variables. The only file with raw values;
+   components read these names. Change DESIGN.md first, then this file. */
+
+:root {
+  color-scheme: dark;
+
+  /* Colour */
+  --bg-app: #08061a;
+  --surface-bar: #1a1640;
+  --border-bar: #2d2660;
+  --surface-card: rgba(20, 14, 50, 0.82);
+  --text-primary: #ede9ff;
+  --text-secondary: #a89ec4;
+  --text-muted: #635d80;
+  --accent-start: #9b6dff;
+  --accent-end: #c084fc;
+  --on-accent: #ffffff;
+  --ghost-fill: rgba(255, 255, 255, 0.05);
+  --ghost-border: rgba(255, 255, 255, 0.08);
+
+  /* Derived */
+  --text-artist: rgb(237 233 255 / 0.7);
+  --text-time: rgb(237 233 255 / 0.4);
+  --chip-fill: rgb(155 109 255 / 0.15);
+  --chip-border: rgb(155 109 255 / 0.4);
+  --hero-scrim: rgb(8 6 26 / 0.55);
+
+  /* Gradients */
+  --gradient-accent: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  --gradient-accent-vertical: linear-gradient(180deg, var(--accent-start), var(--accent-end));
+  --gradient-accent-icon: linear-gradient(-45deg, var(--accent-start) 14.6%, var(--accent-end) 85.4%);
+  --hero-tint-fallback: #501ea0;
+  --hero-tint-fallback-darker: #281478;
+  --hero-base: #0f0a32;
+
+  /* Type */
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans Variable", sans-serif;
+  --opsz-body: "opsz" 14;
+  --size-display-lg: 24px;
+  --size-display: 22px;
+  --size-title: 14px;
+  --size-body-light: 14px;
+  --size-label: 12px;
+  --size-meta: 12px;
+  --size-label-sm: 11px;
+  --size-meta-sm: 11px;
+  --size-time: 11px;
+  --size-message: 11px;
+  --size-micro: 9px;
+
+  /* Radius */
+  --radius-full: 999px;
+  --radius-card: 16px;
+  --radius-thumb: 10px;
+  --radius-button: 8px;
+  --radius-tab-square: 2px;
+
+  /* Spacing */
+  --space-screen: 16px;
+  --space-bar: 20px;
+  --space-card-gap: 14px;
+  --space-card: 14px;
+  --space-card-body-top: 10px;
+  --space-hero-row: 12px;
+  --space-song-info: 2px;
+  --space-body: 8px;
+  --space-sender-row: 6px;
+  --space-button-gap: 8px;
+  --space-icon-label: 6px;
+  --space-button-primary-x: 14px;
+  --space-button-ghost-x: 12px;
+  --space-button-y: 7px;
+
+  /* Sizes */
+  --size-card-width: 358px;
+  --size-hero: 86px;
+  --size-thumb: 56px;
+  --size-avatar: 20px;
+  --size-button-icon: 12px;
+  --size-thumb-icon: 24px;
+  --blur-hero: 16px;
+  --opacity-listened: 0.6;
+
+  /* Shadow */
+  --shadow-card: 0 2px 3px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.5);
+  --shadow-thumb: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-button-primary: 0 4px 12px rgba(155, 109, 255, 0.35);
+  --inset-highlight: inset 0 1px 0 var(--ghost-border);
+  --inset-highlight-thumb: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
