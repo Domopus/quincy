@@ -8,7 +8,7 @@ Mobile app that collects the songs friends share in chat apps (WhatsApp first) i
 - `GLOSSARY.md` — domain terms. Use these words, not synonyms.
 - `docs/product.md` — product vision; read when a product question comes up.
 - `docs/adr/` — decisions and rejected alternatives; read the ones touching your task.
-- `DESIGN.md` — tokens, components and screen states; read before UI work.
+- `DESIGN.md` — tokens, components and screen states; read before UI work. UI work and any change to `DESIGN.md` go through the global skill `ui-design`; a project hook (`.claude/hooks/require-ui-design.sh`) blocks edits to `DESIGN.md` until the skill is loaded.
 
 ## Working rules
 
