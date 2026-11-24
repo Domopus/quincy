@@ -4,6 +4,8 @@ Source (history): Figma file `xbD2AKVjev41Xr7IjNoe3s`, section "Feed" (97:97): N
 
 Mobile first, designed at 390×844. Dark theme only for the prototype.
 
+Code: the tokens below are CSS variables in `app/src/tokens.css`, the only file with raw values. The gallery is `app/gallery.html` (`mise run gallery`): every card state on fake data, each beside its row from "Card states".
+
 ## Tokens
 
 ### Colour
