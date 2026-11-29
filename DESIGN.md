@@ -10,18 +10,22 @@ Code: the tokens below are CSS variables in `app/src/tokens.css`, the only file 
 
 ### Colour
 
+Palette "Ambre" (decided 2026-11-29): amber accent on neutral graphite, replacing the violet one, whose gradient read as the default "AI-generated" look and whose indigo neutrals tinted every surface. No streaming service uses amber (Spotify green, Deezer violet, Apple Music and YouTube Music red), and dark text on it reaches 10:1. Contrast on `surface-card`: `text-secondary` 7.96:1, `text-muted` 4.70:1.
+
+Dark only: no light mode for the prototype (decided 2026-11-29). Its only User doesn't want one, and it would double every contrast and screenshot check. Every colour goes through a token, so a light mode stays possible when friends join.
+
 | Token | Value | Use |
 |---|---|---|
-| `bg-app` | `#08061a` | screen background |
-| `surface-bar` | `#1a1640` | top bar, bottom nav |
-| `border-bar` | `#2d2660` | 1px border of the bars |
-| `surface-card` | `rgba(20,14,50,0.82)` | card body |
-| `text-primary` | `#ede9ff` | titles, wordmark |
-| `text-secondary` | `#a89ec4` | sender name, empty-state body |
-| `text-muted` | `#635d80` | Conversation name, message, ghost button, inactive tab |
-| `accent-start` | `#9b6dff` | gradient start, active tab, active filter |
-| `accent-end` | `#c084fc` | gradient end |
-| `on-accent` | `#ffffff` | text on the accent gradient |
+| `bg-app` | `#0b0b0c` | screen background |
+| `surface-bar` | `#18181b` | top bar, bottom nav |
+| `border-bar` | `#2a2a2e` | 1px border of the bars |
+| `surface-card` | `rgba(23,23,26,0.86)` | card body |
+| `text-primary` | `#f2f2f3` | titles, wordmark |
+| `text-secondary` | `#ababb2` | sender name, empty-state body |
+| `text-muted` | `#818189` | Conversation name, message, ghost button, inactive tab |
+| `accent-start` | `#ffb020` | gradient start, active tab, active filter |
+| `accent-end` | `#ffd25e` | gradient end |
+| `on-accent` | `#1a1204` | text and icons on the accent gradient (dark: white on amber fails contrast) |
 | `ghost-fill` | `rgba(255,255,255,0.05)` | ghost button |
 | `ghost-border` | `rgba(255,255,255,0.08)` | ghost button border, inset top highlights |
 
@@ -29,7 +33,7 @@ Derived: `text-primary` at 70% (artist line) and 40% (time); `accent-start` at 1
 
 Gradients:
 - `gradient-accent`: `accent-start` → `accent-end`, left to right (wordmark "Q", primary button); top to bottom on the avatar; −45° with stops 14.6% / 85.4% on the empty-state icon.
-- `gradient-hero`: three stops top to bottom, `<tint>` → `<tint darker>` at 50% → `#0f0a32`. The tint comes from the cover, computed in the client. Fallback (no cover, or not computed yet): `#501ea0` → `#281478` → `#0f0a32`.
+- `gradient-hero`: three stops top to bottom, `<tint>` → `<tint darker>` at 50% → `#121110`. The tint comes from the cover, computed in the client. Fallback (no cover, or not computed yet): `#6b4a12` → `#3a2808` → `#121110`.
 - Inbox Zero background: a radial glow of `accent-start` at 14% fading to 0, over `bg-app`.
 
 ### Type
@@ -54,7 +58,7 @@ Fonts: Syne ExtraBold (800) for display, DM Sans (optical size 14) for everythin
 
 - Radius: `full` 999 (chips, avatar, empty icon), `card` 16, `thumb` 10, `button` 8, `tab-square` 2.
 - Spacing: screen padding 16; bar padding 20; card gap 14; card padding 14; hero row gap 12; song-info gap 2; body gap 8; sender row gap 6; button gap 8; icon-to-label 6; button padding 14×7 (primary), 12×7 (ghost).
-- Shadow: card `0 2px 3px rgba(0,0,0,.2), 0 8px 16px rgba(0,0,0,.5)`; thumb `0 4px 16px rgba(0,0,0,.6)`; primary button `0 4px 12px rgba(155,109,255,.35)`; inset top highlight `inset 0 1px 0 ghost-border` on hero and body (`.1` alpha on the thumb).
+- Shadow: card `0 2px 3px rgba(0,0,0,.2), 0 8px 16px rgba(0,0,0,.5)`; thumb `0 4px 16px rgba(0,0,0,.6)`; primary button `0 4px 12px rgba(255,176,32,.35)` (`accent-start`); inset top highlight `inset 0 1px 0 ghost-border` on hero and body (`.1` alpha on the thumb).
 
 ## Layout
 
@@ -77,7 +81,7 @@ Fonts: Syne ExtraBold (800) for display, DM Sans (optical size 14) for everythin
 - **Body** (`surface-card`, padding 10/14/14/14, gap 8):
   - sender row: avatar 20 (`gradient-accent` vertical, initial in `micro`, `on-accent`) + Contact name (`label-sm`, `text-secondary`) + "· <Conversation name>" (`meta-sm`, `text-muted`);
   - the Contact's message, if any, in quotes (`message`, `text-muted`, wraps);
-  - Closest version note, only in that state: "≈ On Deezer: <Closest version title>" (`meta-sm`, `text-secondary`, up to two lines, then ellipsis). `text-secondary`, not `text-muted`: `text-muted` is 3.04:1 on `surface-card`, too low for 11px text that tells which recording will play (decided 2026-11-29; a scrolling marquee was rejected: motion in a list distracts, and needs a pause control and reduced-motion handling);
+  - Closest version note, only in that state: "≈ On Deezer: <Closest version title>" (`meta-sm`, `text-secondary`, up to two lines, then ellipsis). `text-secondary`, not `text-muted`: it tells which recording will play, so it reads above the message (decided 2026-11-29; a scrolling marquee was rejected: motion in a list distracts, and needs a pause control and reduced-motion handling);
   - actions: primary button + ghost button, and a text link pushed to the row's end when the state has one.
 
 **Buttons**
@@ -87,7 +91,7 @@ Fonts: Syne ExtraBold (800) for display, DM Sans (optical size 14) for everythin
 
 ### EmptyState
 
-Centred, gap 16: icon circle (64, `gradient-accent` −45°, white music note 32), title, body (`body-light`, `text-secondary`, 300 wide, centred).
+Centred, gap 16: icon circle (64, `gradient-accent` −45°, `on-accent` music note 32), title, body (`body-light`, `text-secondary`, 300 wide, centred).
 
 ## Card states
 

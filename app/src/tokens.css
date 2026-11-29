@@ -5,33 +5,33 @@
   color-scheme: dark;
 
   /* Colour */
-  --bg-app: #08061a;
-  --surface-bar: #1a1640;
-  --border-bar: #2d2660;
-  --surface-card: rgba(20, 14, 50, 0.82);
-  --text-primary: #ede9ff;
-  --text-secondary: #a89ec4;
-  --text-muted: #635d80;
-  --accent-start: #9b6dff;
-  --accent-end: #c084fc;
-  --on-accent: #ffffff;
+  --bg-app: #0b0b0c;
+  --surface-bar: #18181b;
+  --border-bar: #2a2a2e;
+  --surface-card: rgba(23, 23, 26, 0.86);
+  --text-primary: #f2f2f3;
+  --text-secondary: #ababb2;
+  --text-muted: #818189;
+  --accent-start: #ffb020;
+  --accent-end: #ffd25e;
+  --on-accent: #1a1204;
   --ghost-fill: rgba(255, 255, 255, 0.05);
   --ghost-border: rgba(255, 255, 255, 0.08);
 
   /* Derived */
-  --text-artist: rgb(237 233 255 / 0.7);
-  --text-time: rgb(237 233 255 / 0.4);
-  --chip-fill: rgb(155 109 255 / 0.15);
-  --chip-border: rgb(155 109 255 / 0.4);
-  --hero-scrim: rgb(8 6 26 / 0.55);
+  --text-artist: rgb(242 242 243 / 0.7);
+  --text-time: rgb(242 242 243 / 0.4);
+  --chip-fill: rgb(255 176 32 / 0.15);
+  --chip-border: rgb(255 176 32 / 0.4);
+  --hero-scrim: rgb(11 11 12 / 0.55);
 
   /* Gradients */
   --gradient-accent: linear-gradient(90deg, var(--accent-start), var(--accent-end));
   --gradient-accent-vertical: linear-gradient(180deg, var(--accent-start), var(--accent-end));
   --gradient-accent-icon: linear-gradient(-45deg, var(--accent-start) 14.6%, var(--accent-end) 85.4%);
-  --hero-tint-fallback: #501ea0;
-  --hero-tint-fallback-darker: #281478;
-  --hero-base: #0f0a32;
+  --hero-tint-fallback: #6b4a12;
+  --hero-tint-fallback-darker: #3a2808;
+  --hero-base: #121110;
 
   /* Type */
   --font-display: "Syne", sans-serif;
@@ -85,7 +85,8 @@
   /* Shadow */
   --shadow-card: 0 2px 3px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.5);
   --shadow-thumb: 0 4px 16px rgba(0, 0, 0, 0.6);
-  --shadow-button-primary: 0 4px 12px rgba(155, 109, 255, 0.35);
+  --shadow-button-primary: 0 4px 12px rgba(255, 176, 32, 0.35);
   --inset-highlight: inset 0 1px 0 var(--ghost-border);
   --inset-highlight-thumb: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
+
