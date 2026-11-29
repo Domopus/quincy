@@ -20,23 +20,48 @@ export const buildCardView = ({ preferred, share }: BuildCardViewParams): CardVi
   if (share.link === null) {
     return {
       artist: LOADING_ARTIST,
+      closestNote: null,
       coverUrl: null,
       isListened: false,
       primary: { href: share.originalUrl, label: "Open" },
+      secondary: null,
       title: `${SERVICE_NAMES[share.sharedService]} link`,
       toggle: { isDisabled: true, label: toggleLabel },
     };
   }
 
-  return {
+  const shown = {
     artist: share.link.title === null ? null : share.link.artist,
     coverUrl: share.link.coverUrl,
     isListened: share.isListened,
-    primary: buildPrimary({ link: share.link, preferred, share }),
     title: share.link.title ?? UNKNOWN_TITLE,
     toggle: { isDisabled: false, label: toggleLabel },
   };
+
+  if (share.closestVersion !== null && !hasSameSong({ preferred, share }) && share.link.title !== null) {
+    return {
+      ...shown,
+      closestNote: `≈ On ${SERVICE_NAMES[preferred]}: ${share.closestVersion.title}`,
+      primary: { href: share.closestVersion.url, label: "Open closest version" },
+      secondary: {
+        href: buildSearchUrl({ artist: share.link.artist, service: preferred, title: share.link.title }),
+        label: "Search",
+      },
+    };
+  }
+
+  return {
+    ...shown,
+    closestNote: null,
+    primary: buildPrimary({ link: share.link, preferred, share }),
+    secondary: null,
+  };
 };
+
+/** The shared Song itself is on the Preferred service: shared there, or a Match ≥ high. */
+const hasSameSong = ({ preferred, share }: BuildCardViewParams): boolean =>
+  share.sharedService === preferred ||
+  (share.match !== null && (share.match.confidence === "high" || share.match.confidence === "exact"));
 
 interface BuildPrimaryParams extends BuildCardViewParams {
   link: LinkDetails;
@@ -48,7 +73,7 @@ const buildPrimary = ({ link, preferred, share }: BuildPrimaryParams): CardView[
   if (share.sharedService === preferred) {
     return { href: share.originalUrl, label: `Open in ${preferredName}` };
   }
-  if (share.match !== null && (share.match.confidence === "high" || share.match.confidence === "exact")) {
+  if (hasSameSong({ preferred, share }) && share.match !== null) {
     return { href: share.match.url, label: `Open in ${preferredName}` };
   }
   if (link.title === null) {

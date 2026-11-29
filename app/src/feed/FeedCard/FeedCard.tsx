@@ -55,6 +55,7 @@ export const FeedCard = ({ now, onToggleListened, preferred, share }: FeedCardPr
           )}
         </p>
         {share.message !== null && <p className="feed-card__message">“{share.message}”</p>}
+        {view.closestNote !== null && <p className="feed-card__closest-note">{view.closestNote}</p>}
         <div className="feed-card__actions">
           <a className="button button--primary" href={view.primary.href} target="_blank" rel="noreferrer">
             <PlayIcon />
@@ -68,6 +69,11 @@ export const FeedCard = ({ now, onToggleListened, preferred, share }: FeedCardPr
           >
             {view.toggle.label}
           </button>
+          {view.secondary !== null && (
+            <a className="text-link" href={view.secondary.href} target="_blank" rel="noreferrer">
+              {view.secondary.label}
+            </a>
+          )}
         </div>
       </div>
     </article>

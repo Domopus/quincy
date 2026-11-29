@@ -3,6 +3,7 @@ import type { FeedShare } from "../types";
 import { buildSenderLine } from "./buildSenderLine";
 
 const share = (overrides: Partial<FeedShare>): FeedShare => ({
+  closestVersion: null,
   conversation: { kind: "group", name: "Running club" },
   id: "s1",
   link: null,

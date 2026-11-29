@@ -5,6 +5,7 @@ import { buildCardView } from "./buildCardView";
 const baseLink: LinkDetails = { artist: "Pink Floyd", coverUrl: "cover.jpg", id: "l1", title: "Louder Than Words" };
 
 const baseShare: FeedShare = {
+  closestVersion: null,
   conversation: { kind: "group", name: "Running club" },
   id: "s1",
   link: baseLink,
@@ -34,6 +35,22 @@ describe("buildCardView", () => {
     const primary = view({ match: { confidence, url: "x" } }).primary;
     expect(primary.label).toBe("Search on Deezer");
     expect(primary.href).toBe("https://www.deezer.com/search/Louder%20Than%20Words%20Pink%20Floyd");
+  });
+
+  it("offers the Closest version, with a search, when the Match is not the same Song", () => {
+    const card = view({
+      closestVersion: { title: "Side 4, Pt. 4: Louder Than Words", url: "https://www.deezer.com/track/77" },
+      match: { confidence: "low", url: "https://www.deezer.com/track/77" },
+    });
+    expect(card.primary).toEqual({ href: "https://www.deezer.com/track/77", label: "Open closest version" });
+    expect(card.secondary?.href).toBe("https://www.deezer.com/search/Louder%20Than%20Words%20Pink%20Floyd");
+    expect(card.title).toBe("Louder Than Words");
+  });
+
+  it("ignores a Closest version when the same Song is on the Preferred service", () => {
+    const card = view({ closestVersion: { title: "Other take", url: "https://www.deezer.com/track/77" } });
+    expect(card.primary.href).toBe("https://www.deezer.com/track/1");
+    expect(card.closestNote).toBeNull();
   });
 
   it("opens the shared service when there is no Match and no title to search", () => {

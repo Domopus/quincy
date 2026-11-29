@@ -77,11 +77,13 @@ Fonts: Syne ExtraBold (800) for display, DM Sans (optical size 14) for everythin
 - **Body** (`surface-card`, padding 10/14/14/14, gap 8):
   - sender row: avatar 20 (`gradient-accent` vertical, initial in `micro`, `on-accent`) + Contact name (`label-sm`, `text-secondary`) + "· <Conversation name>" (`meta-sm`, `text-muted`);
   - the Contact's message, if any, in quotes (`message`, `text-muted`, wraps);
-  - actions: primary button + ghost button.
+  - Closest version note, only in that state: "≈ On Deezer: <Closest version title>" (`meta-sm`, `text-secondary`, up to two lines, then ellipsis). `text-secondary`, not `text-muted`: `text-muted` is 3.04:1 on `surface-card`, too low for 11px text that tells which recording will play (decided 2026-11-29; a scrolling marquee was rejected: motion in a list distracts, and needs a pause control and reduced-motion handling);
+  - actions: primary button + ghost button, and a text link pushed to the row's end when the state has one.
 
 **Buttons**
 - Primary: `gradient-accent`, `on-accent` text, play icon, primary shadow. Label depends on the card state (below).
 - Ghost: the Listened toggle, "Mark as listened" / "Mark as not listened". Replaces Figma's "Dismiss" (decided 2026-11-15).
+- Text link: a quiet secondary action, no box (`label-sm`, weight 500, `text-secondary`, underlined, vertical padding `space-button-y`; hit area 36×28).
 
 ### EmptyState
 
@@ -95,7 +97,8 @@ The card reads a Share, its link, that link's Match for the Preferred service, a
 |---|---|---|---|---|
 | Normal | Match ≥ `high`, or the shared link is on the Preferred service | cover, title, artist | "Open in Deezer": opens the matched link, marks Listened | on the opened link |
 | Listened | a `listened` row on that link | as Normal; whole card at 60% opacity; "✓ Listened" after the time | "Open in Deezer" | "Mark as not listened" |
-| No Match | Match `none`, `low`, or not attempted yet | as Normal | "Search on Deezer": search with title + artist | on the shared link (a later Match turns the card Not listened) |
+| Closest version | the shared recording is not on the Preferred service (no Match ≥ `high`), another Song of the same piece is (decided 2026-11-22), and `title` is set | as Normal: the shared title and artist, never the Closest version's | "Open closest version": opens it, marks Listened; Closest version note above the actions; text link "Search": search with title + artist | on the Closest version's link |
+| No Match | Match `none`, `low`, or not attempted yet, and no Closest version | as Normal | "Search on Deezer": search with title + artist | on the shared link (a later Match turns the card Not listened) |
 | No Match, no metadata | as above, and `title` NULL | as Unknown | "Open in <shared service>": opens `original_url` | on the shared link |
 | Unresolved short link | `link_id` NULL | placeholder thumb; title "Deezer link"; artist line "Loading song details…" | "Open": opens `original_url` | disabled (`listened` needs a `link_id`) |
 | Unknown | `title` NULL | title "Unknown song"; no artist line | per Match | per Match |

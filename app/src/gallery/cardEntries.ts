@@ -17,6 +17,7 @@ const minutesAgo = (minutes: number) => new Date(GALLERY_NOW.getTime() - minutes
 const wishLink: LinkDetails = { artist: "Pink Floyd", coverUrl: wishCover, id: "l1", title: "Wish You Were Here" };
 
 const baseShare: FeedShare = {
+  closestVersion: null,
   conversation: { kind: "group", name: "Running club" },
   id: "s1",
   isListened: false,
@@ -51,6 +52,35 @@ export const CARD_ENTRIES: CardEntry[] = [
     },
     spec: "Match none, low, or not attempted yet · as Normal · “Search on Deezer”: search with title + artist · toggle on the shared link",
     state: "No Match",
+  },
+  {
+    share: {
+      ...baseShare,
+      closestVersion: { title: "Side 4, Pt. 4: Louder Than Words", url: "https://www.deezer.com/track/77" },
+      id: "s10",
+      link: { artist: "Pink Floyd", coverUrl: oceanCover, id: "l10", title: "Louder Than Words" },
+      match: { confidence: "low", url: "https://www.deezer.com/track/77" },
+      message: "best track of the album imo",
+      sentAt: minutesAgo(45),
+    },
+    spec: "The shared recording is missing on Deezer, another Song of the same piece is there · hero keeps the shared title and artist · “≈ On Deezer: <Closest version title>” (text-secondary, up to two lines, then ellipsis) above the actions · “Open closest version” opens it, Listened goes on it · toggle · text link “Search”",
+    state: "Closest version",
+  },
+  {
+    share: {
+      ...baseShare,
+      closestVersion: {
+        title: "Shine On You Crazy Diamond (Parts I-V) [Live at Knebworth 1990, 2019 Remix]",
+        url: "https://www.deezer.com/track/78",
+      },
+      id: "s11",
+      link: { artist: "Pink Floyd", coverUrl: oceanCover, id: "l11", title: "Shine On You Crazy Diamond" },
+      match: { confidence: "low", url: "https://www.deezer.com/track/78" },
+      message: null,
+      sentAt: minutesAgo(90),
+    },
+    spec: "Stress: long Closest version title, wraps to two lines, then an ellipsis",
+    state: "Closest version — long title",
   },
   {
     share: {

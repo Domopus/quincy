@@ -14,6 +14,11 @@ export interface LinkDetails {
 
 /** One Share as the Feed reads it: Share → link → Match → Listened (ADR-0012). */
 export interface FeedShare {
+  /**
+   * Another Song of the same piece on the Preferred service, opened when the shared recording is missing.
+   * ? Provisional: how it is stored is open (docs/progress.md, product decision 2).
+   */
+  closestVersion: { title: string; url: string } | null;
   conversation: { kind: "direct" | "group"; name: string | null };
   id: string;
   isListened: boolean;
@@ -33,9 +38,13 @@ export interface FeedShare {
 export interface CardView {
   /** NULL hides the artist line. */
   artist: string | null;
+  /** The line above the actions, NULL when the card opens the shared Song itself. */
+  closestNote: string | null;
   coverUrl: string | null;
   isListened: boolean;
   primary: { href: string; label: string };
+  /** A text link beside the buttons, e.g. a search when a Closest version is offered. */
+  secondary: { href: string; label: string } | null;
   title: string;
   toggle: { isDisabled: boolean; label: string };
 }
