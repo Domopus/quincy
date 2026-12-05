@@ -6,8 +6,19 @@
   box-shadow: var(--shadow-card);
 }
 
-.feed-card--listened {
-  opacity: var(--opacity-listened);
+/* Listened (DESIGN.md, decided 2026-12-05): only the cover dims; text and buttons keep full tokens. */
+.feed-card--listened .feed-card__hero {
+  background: linear-gradient(180deg, var(--surface-bar), var(--hero-base));
+}
+
+.feed-card--listened .feed-card__hero-blur {
+  opacity: var(--opacity-listened-blur);
+  filter: blur(var(--blur-hero)) grayscale(var(--grayscale-listened-blur));
+}
+
+.feed-card--listened .feed-card__thumb {
+  opacity: var(--opacity-listened-thumb);
+  filter: grayscale(var(--grayscale-listened-thumb));
 }
 
 /* Hero */
@@ -52,7 +63,27 @@
   height: 100%;
 }
 
+.feed-card__thumb-frame {
+  position: relative;
+  flex: none;
+}
+
+.feed-card__listened-badge {
+  position: absolute;
+  right: calc(var(--size-listened-badge) / -4);
+  bottom: calc(var(--size-listened-badge) / -4);
+  display: grid;
+  place-items: center;
+  width: var(--size-listened-badge);
+  height: var(--size-listened-badge);
+  border-radius: var(--radius-full);
+  background: var(--surface-bar);
+  border: 1px solid var(--border-bar);
+  color: var(--text-primary);
+}
+
 .feed-card__thumb {
+  display: block;
   flex: none;
   width: var(--size-thumb);
   height: var(--size-thumb);
@@ -177,8 +208,20 @@
 
 .feed-card__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-button-gap);
+}
+
+/* "Not saved yet" (DESIGN.md): a Listened change still retrying. */
+.feed-card__not-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-icon-label);
+  margin: 0;
+  font-size: var(--size-meta-sm);
+  font-weight: 400;
+  color: var(--text-secondary);
 }
 
 /* Text link (DESIGN.md): a quiet secondary action pushed to the row's end. */
@@ -221,6 +264,20 @@
   font-weight: 400;
 }
 
+/* The toggle keeps the width of its widest label: both labels share one grid cell, the widest one invisible. */
+.button--toggle {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.button__label {
+  grid-area: 1 / 1;
+}
+
+.button__label--reserve {
+  visibility: hidden;
+}
+
 .button--ghost:disabled {
   cursor: not-allowed;
 }
@@ -235,6 +292,11 @@
 .icon--thumb {
   width: var(--size-thumb-icon);
   height: var(--size-thumb-icon);
+}
+
+.icon--badge {
+  width: var(--size-badge-icon);
+  height: var(--size-badge-icon);
 }
 
 .icon--avatar {

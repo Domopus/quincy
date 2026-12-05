@@ -5,6 +5,8 @@ const SERVICE_NAMES: Record<Service, string> = {
   spotify: "Spotify",
 };
 
+const MARK_LISTENED_LABEL = "Mark as listened";
+const MARK_NOT_LISTENED_LABEL = "Mark as not listened";
 const UNKNOWN_TITLE = "Unknown song";
 const LOADING_ARTIST = "Loading song details…";
 
@@ -15,7 +17,7 @@ interface BuildCardViewParams {
 
 /** Derives a card from its Share; the rules are DESIGN.md "Card states". */
 export const buildCardView = ({ preferred, share }: BuildCardViewParams): CardView => {
-  const toggleLabel = share.isListened ? "Mark as not listened" : "Mark as listened";
+  const toggleLabel = share.isListened ? MARK_NOT_LISTENED_LABEL : MARK_LISTENED_LABEL;
 
   if (share.link === null) {
     return {
@@ -26,7 +28,7 @@ export const buildCardView = ({ preferred, share }: BuildCardViewParams): CardVi
       primary: { href: share.originalUrl, label: "Open" },
       secondary: null,
       title: `${SERVICE_NAMES[share.sharedService]} link`,
-      toggle: { isDisabled: true, label: toggleLabel },
+      toggle: { isDisabled: true, label: toggleLabel, widestLabel: MARK_NOT_LISTENED_LABEL },
     };
   }
 
@@ -35,7 +37,7 @@ export const buildCardView = ({ preferred, share }: BuildCardViewParams): CardVi
     coverUrl: share.link.coverUrl,
     isListened: share.isListened,
     title: share.link.title ?? UNKNOWN_TITLE,
-    toggle: { isDisabled: false, label: toggleLabel },
+    toggle: { isDisabled: false, label: toggleLabel, widestLabel: MARK_NOT_LISTENED_LABEL },
   };
 
   if (share.closestVersion !== null && !hasSameSong({ preferred, share }) && share.link.title !== null) {
@@ -93,7 +95,5 @@ interface BuildSearchUrlParams {
 
 const buildSearchUrl = ({ artist, service, title }: BuildSearchUrlParams): string => {
   const query = encodeURIComponent(artist === null ? title : `${title} ${artist}`);
-  return service === "deezer"
-    ? `https://www.deezer.com/search/${query}`
-    : `https://open.spotify.com/search/${query}`;
+  return service === "deezer" ? `https://www.deezer.com/search/${query}` : `https://open.spotify.com/search/${query}`;
 };

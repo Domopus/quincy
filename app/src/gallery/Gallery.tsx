@@ -25,6 +25,7 @@ export const Gallery = () => {
           <h2 className="gallery__state">{entry.state}</h2>
           <p className="gallery__spec">{entry.spec}</p>
           <FeedCard
+            isNotSaved={entry.isNotSaved === true}
             now={GALLERY_NOW}
             onToggleListened={handleToggleListened}
             preferred="deezer"

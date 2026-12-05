@@ -2,6 +2,8 @@ import type { FeedShare, LinkDetails } from "../feed/types";
 import { COVERS } from "./covers";
 
 interface CardEntry {
+  /** A Listened change still retrying (DESIGN.md "Not saved yet"). */
+  isNotSaved?: boolean;
   /** The DESIGN.md "Card states" row, shown beside the render. */
   spec: string;
   share: FeedShare;
@@ -42,7 +44,7 @@ export const CARD_ENTRIES: CardEntry[] = [
   },
   {
     share: { ...baseShare, id: "s2", isListened: true, sentAt: minutesAgo(180) },
-    spec: "a listened row on that link · as Normal; whole card at 60% opacity; “✓ Listened” after the time · “Mark as not listened”",
+    spec: "a listened row on that link · as Normal, but only the cover dims (thumb grey 50%, opacity 0.8; glow grey 100%, opacity 0.35; neutral hero gradient), a check on the thumb; “✓ Listened” after the time; text and buttons at full tokens · “Mark as not listened”",
     state: "Listened",
   },
   {
@@ -85,6 +87,27 @@ export const CARD_ENTRIES: CardEntry[] = [
     },
     spec: "Stress: long Closest version title, wraps to two lines, then an ellipsis",
     state: "Closest version — long title",
+  },
+  {
+    isNotSaved: true,
+    share: { ...baseShare, id: "s12", isListened: true, sentAt: minutesAgo(2) },
+    spec: "a Listened change has not reached the server · the card shows the new state; clock + “Not saved yet” right after the toggle, on the line under the buttons",
+    state: "Not saved yet",
+  },
+  {
+    isNotSaved: true,
+    share: {
+      ...baseShare,
+      closestVersion: { title: "Side 4, Pt. 4: Louder Than Words", url: "https://www.deezer.com/track/77" },
+      id: "s13",
+      isListened: true,
+      link: { artist: "Pink Floyd", coverUrl: COVERS.endlessRiver, id: "l13", title: "Louder Than Words" },
+      match: { confidence: "low", url: "https://www.deezer.com/track/77" },
+      message: null,
+      sentAt: minutesAgo(2),
+    },
+    spec: "Not saved yet on a Closest version card: the note shares the line with “Search”, left of it",
+    state: "Not saved yet — Closest version",
   },
   {
     share: {

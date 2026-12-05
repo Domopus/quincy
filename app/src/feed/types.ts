@@ -46,5 +46,6 @@ export interface CardView {
   /** A text link beside the buttons, e.g. a search when a Closest version is offered. */
   secondary: { href: string; label: string } | null;
   title: string;
-  toggle: { isDisabled: boolean; label: string };
+  /** `widestLabel` sizes the button, so a tap never reflows the actions row. */
+  toggle: { isDisabled: boolean; label: string; widestLabel: string };
 }

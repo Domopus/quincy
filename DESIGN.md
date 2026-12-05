@@ -86,7 +86,8 @@ Fonts: Syne ExtraBold (800) for display, DM Sans (optical size 14) for everythin
 
 **Buttons**
 - Primary: `gradient-accent`, `on-accent` text, play icon, primary shadow. Label depends on the card state (below).
-- Ghost: the Listened toggle, "Mark as listened" / "Mark as not listened". Replaces Figma's "Dismiss" (decided 2026-11-15).
+- Ghost: the Listened toggle, "Mark as listened" / "Mark as not listened". Replaces Figma's "Dismiss" (decided 2026-11-15). It always takes the width of its widest label, so a tap never reflows the actions row (2026-12-05).
+- Actions row: wraps (`flex-wrap`); the text link stays at the row's end.
 - Text link: a quiet secondary action, no box (`label-sm`, weight 500, `text-secondary`, underlined, vertical padding `space-button-y`; hit area 36×28).
 
 ### EmptyState
@@ -100,14 +101,14 @@ The card reads a Share, its link, that link's Match for the Preferred service, a
 | State | When | Hero | Primary button | Listened toggle |
 |---|---|---|---|---|
 | Normal | Match ≥ `high`, or the shared link is on the Preferred service | cover, title, artist | "Open in Deezer": opens the matched link, marks Listened | on the opened link |
-| Listened | a `listened` row on that link | as Normal; whole card at 60% opacity; "✓ Listened" after the time | "Open in Deezer" | "Mark as not listened" |
+| Listened | a `listened` row on that link | as Normal, but the cover is dimmed: the thumb stays recognisable (`grayscale-listened-thumb` 50%, `opacity-listened-thumb` 0.8), the blurred glow goes out (`grayscale-listened-blur` 100%, `opacity-listened-blur` 0.35), hero gradient neutral (`surface-bar` → `hero-base`); a small check on the thumb (`size-listened-badge`); "✓ Listened" after the time. Text and buttons keep their full tokens (decided 2026-12-05, intensity compared on the Board; rejected: one level for thumb and glow, grey 60% and opacity 0.7, which kept the glow coloured and greyed the cover more than needed; whole card at 60% opacity, "Mark as not listened" fell to 2.28:1 and the primary to 4.25:1) | "Open in Deezer" | "Mark as not listened" |
 | Closest version | the shared recording is not on the Preferred service (no Match ≥ `high`), another Song of the same piece is (decided 2026-11-22), and `title` is set | as Normal: the shared title and artist, never the Closest version's | "Open closest version": opens it, marks Listened; Closest version note above the actions; text link "Search": search with title + artist | on the Closest version's link |
 | No Match | Match `none`, `low`, or not attempted yet, and no Closest version | as Normal | "Search on Deezer": search with title + artist | on the shared link (a later Match turns the card Not listened) |
 | No Match, no metadata | as above, and `title` NULL | as Unknown | "Open in <shared service>": opens `original_url` | on the shared link |
 | Unresolved short link | `link_id` NULL | placeholder thumb; title "Deezer link"; artist line "Loading song details…" | "Open": opens `original_url` | disabled (`listened` needs a `link_id`) |
 | Unknown | `title` NULL | title "Unknown song"; no artist line | per Match | per Match |
 | No cover | `cover_url` NULL | placeholder thumb (`gradient-accent`, music note), no blur, fallback `gradient-hero` | per Match | per Match |
-| Not saved yet | a Listened change (toggle, or the mark that "Open in …" sends) has not reached the server | the time line ends with " · Not saved yet" (`text-muted`, `role="status"`) | per state | shows the new state already |
+| Not saved yet | a Listened change (toggle, or the mark that "Open in …" sends) has not reached the server | as the state | per state | shows the new state already; right after it in the actions row, a clock icon + "Not saved yet" (`meta-sm`, `text-secondary`, 7.96:1 on the card). The row wraps: on a simple card the note takes the line under the buttons; on a Closest version card it shares that line with "Search", left of it. Visual only: the Feed's live region announces it. Decided 2026-12-05 on the Board; rejected: in the hero time line (palest token, far from the toggle), a line of its own under everything (on a Closest version card it fell under "Search", two lines from the toggle). |
 
 **Listened changes are optimistic** (decided 2026-11-30): the card changes at once, before the server answers. If the request fails, the card keeps its new state, shows "Not saved yet", and the app resends it on the Feed's retry schedule (5 s, 10 s, 30 s, then every 60 s, and at once when the browser is back online or the app returns to the foreground); the note leaves on success. A later toggle replaces the pending change: the last choice wins. Pending changes live in memory: closing the app before they are saved loses them (accepted for the prototype; a local copy of the Feed is a later decision). Rejected: reverting the card with "Couldn't save · Try again" (manual retry; after "Open in Deezer" the User would come back to a card saying they hadn't listened).
 

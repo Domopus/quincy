@@ -80,7 +80,14 @@
   --size-button-icon: 12px;
   --size-thumb-icon: 24px;
   --blur-hero: 16px;
-  --opacity-listened: 0.6;
+  /* Listened (decided 2026-12-05): the thumb stays recognisable, the glow goes out. */
+  --opacity-listened-thumb: 0.8;
+  --grayscale-listened-thumb: 0.5;
+  --opacity-listened-blur: 0.35;
+  --grayscale-listened-blur: 1;
+  /* ? Provisional: to validate with the new tokens. */
+  --size-listened-badge: 18px;
+  --size-badge-icon: 10px;
 
   /* Shadow */
   --shadow-card: 0 2px 3px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.5);
@@ -89,4 +96,3 @@
   --inset-highlight: inset 0 1px 0 var(--ghost-border);
   --inset-highlight-thumb: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
-
