@@ -1,6 +1,5 @@
 import type { FeedShare, LinkDetails } from "../feed/types";
-import oceanCover from "./covers/ocean.svg";
-import wishCover from "./covers/wish.svg";
+import { COVERS } from "./covers";
 
 interface CardEntry {
   /** The DESIGN.md "Card states" row, shown beside the render. */
@@ -14,7 +13,12 @@ export const GALLERY_NOW = new Date("2026-11-24T18:00:00");
 
 const minutesAgo = (minutes: number) => new Date(GALLERY_NOW.getTime() - minutes * 60_000);
 
-const wishLink: LinkDetails = { artist: "Pink Floyd", coverUrl: wishCover, id: "l1", title: "Wish You Were Here" };
+const wishLink: LinkDetails = {
+  artist: "Pink Floyd",
+  coverUrl: COVERS.wishYouWereHere,
+  id: "l1",
+  title: "Wish You Were Here",
+};
 
 const baseShare: FeedShare = {
   closestVersion: null,
@@ -45,7 +49,7 @@ export const CARD_ENTRIES: CardEntry[] = [
     share: {
       ...baseShare,
       id: "s3",
-      link: { artist: "Nils Frahm", coverUrl: oceanCover, id: "l3", title: "Says" },
+      link: { artist: "Nils Frahm", coverUrl: COVERS.spaces, id: "l3", title: "Says" },
       match: { confidence: "low", url: "https://www.deezer.com/track/3" },
       message: null,
       sentAt: minutesAgo(60 * 20),
@@ -58,7 +62,7 @@ export const CARD_ENTRIES: CardEntry[] = [
       ...baseShare,
       closestVersion: { title: "Side 4, Pt. 4: Louder Than Words", url: "https://www.deezer.com/track/77" },
       id: "s10",
-      link: { artist: "Pink Floyd", coverUrl: oceanCover, id: "l10", title: "Louder Than Words" },
+      link: { artist: "Pink Floyd", coverUrl: COVERS.endlessRiver, id: "l10", title: "Louder Than Words" },
       match: { confidence: "low", url: "https://www.deezer.com/track/77" },
       message: "best track of the album imo",
       sentAt: minutesAgo(45),
@@ -74,7 +78,7 @@ export const CARD_ENTRIES: CardEntry[] = [
         url: "https://www.deezer.com/track/78",
       },
       id: "s11",
-      link: { artist: "Pink Floyd", coverUrl: oceanCover, id: "l11", title: "Shine On You Crazy Diamond" },
+      link: { artist: "Pink Floyd", coverUrl: COVERS.wishYouWereHere, id: "l11", title: "Shine On You Crazy Diamond" },
       match: { confidence: "low", url: "https://www.deezer.com/track/78" },
       message: null,
       sentAt: minutesAgo(90),
