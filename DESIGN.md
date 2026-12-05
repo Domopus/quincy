@@ -63,7 +63,7 @@ Fonts: Syne ExtraBold (800) for display, DM Sans (optical size 14) for everythin
 ## Layout
 
 - **Top bar** (56): wordmark left. No "Add all to queue" (out of the prototype, `product.md`).
-- **Filter row**, under the top bar: three chips, "Not listened" (default), "Listened", "All". Active chip: `accent-start` 15% fill, 40% border, `accent-start` text; inactive: `ghost-fill`, `ghost-border`, `text-muted`. Not in Figma; added because the glossary's Feed is filterable.
+- **Filter row**, under the top bar: three chips, "Not listened" (default), "Listened", "All". Active chip: `accent-start` 15% fill, 40% border, `accent-start` text; inactive: `ghost-fill`, `ghost-border`, `text-muted`. Not in Figma; added because the glossary's Feed is filterable. "Not listened" carries a count of Not listened Shares, "Not listened · 4", in the chip's own text colour, hidden at 0; the other two chips carry none, since their counts only grow (decided 2026-11-29). No red badge: the count informs, it doesn't press.
 - **Feed**: cards in one column, newest `sent_at` first.
 - **Bottom nav** (54): Feed (2×2 squares icon) and Profile (person icon). Active tab: icon and label both `accent-start` (Figma's Empty and Inbox Zero frames colour the icon `text-muted`: a slip). Profile is a placeholder in the prototype.
 - No drawn status bar: the device draws its own.
@@ -107,10 +107,34 @@ The card reads a Share, its link, that link's Match for the Preferred service, a
 | Unresolved short link | `link_id` NULL | placeholder thumb; title "Deezer link"; artist line "Loading song details…" | "Open": opens `original_url` | disabled (`listened` needs a `link_id`) |
 | Unknown | `title` NULL | title "Unknown song"; no artist line | per Match | per Match |
 | No cover | `cover_url` NULL | placeholder thumb (`gradient-accent`, music note), no blur, fallback `gradient-hero` | per Match | per Match |
+| Not saved yet | a Listened change (toggle, or the mark that "Open in …" sends) has not reached the server | the time line ends with " · Not saved yet" (`text-muted`, `role="status"`) | per state | shows the new state already |
+
+**Listened changes are optimistic** (decided 2026-11-30): the card changes at once, before the server answers. If the request fails, the card keeps its new state, shows "Not saved yet", and the app resends it on the Feed's retry schedule (5 s, 10 s, 30 s, then every 60 s, and at once when the browser is back online or the app returns to the foreground); the note leaves on success. A later toggle replaces the pending change: the last choice wins. Pending changes live in memory: closing the app before they are saved loses them (accepted for the prototype; a local copy of the Feed is a later decision). Rejected: reverting the card with "Couldn't save · Try again" (manual retry; after "Open in Deezer" the User would come back to a card saying they hadn't listened).
 
 **Sender:** the Contact's name (decided 2026-11-15; the server stores it after ~2026-11-21). With no name: the sender row shows only the Conversation name, avatar with a music note instead of an initial. A direct Conversation shows the Contact's name alone (no "· <Conversation name>", the two are the same). A Conversation with no name shows "WhatsApp group" or "WhatsApp chat".
 
 ## Feed states
+
+The screen's situations as a tree (2026-11-29): each dimension takes one value at a time, and every leaf is a state drawn in the gallery.
+
+```
+1. Fetch        first load pending (< 400 ms | > 400 ms) · loaded · failed, nothing shown · failed, list shown (stale)
+2. Feed content 0 Shares · ≥ 1 Share, with Not listened 0 | ≥ 1 and Listened 0 | ≥ 1
+3. Filter       Not listened · Listened · All
+4. Card action  none · saved (card stays in place) · not saved yet (retrying)
+5. New Shares   none · arrived since the last fetch
+6. WhatsApp     connected · link ended by WhatsApp ("Reconnect WhatsApp" banner, product.md)
+
+Pending > 400 ms → skeletons (filter row shown, count hidden)
+Failed, nothing shown → Can't reach, nothing shown
+Loaded, 0 Shares → Empty — First Run (filter row hidden)
+Loaded, ≥ 1 Share → Not listened: 0 → Inbox Zero, else List
+                    Listened: 0 → Filter empty, else List
+                    All: always List (All empty ⇔ Feed empty ⇔ First Run)
+Failed, list shown → the same branch on the stale data, plus the Can't reach bar
+```
+
+The whole Feed is fetched once and filtered in the client (decided 2026-11-29): switching filters never fetches, so it has no loading or error of its own. Volume allows it (about 2 Shares a week); no pagination until friends join. Marking the last Not listened card hides the count at once, but Inbox Zero shows only when the filter is chosen again (the card stays in place). After a restart with no network nothing is in memory, so the User gets "Can't reach, nothing shown", not the bar.
 
 | State | When | Content |
 |---|---|---|
@@ -118,3 +142,14 @@ The card reads a Share, its link, that link's Match for the Preferred service, a
 | Empty — First Run | the Feed has no Share at all | "Nothing here yet" / "When friends share songs with you on WhatsApp, they'll show up here." Filter row hidden. |
 | Inbox Zero | filter "Not listened" is empty, the Feed has Shares | Inbox Zero glow, "All caught up." / "You've listened to everything. Check back when friends share more." |
 | Filter empty | filter "Listened" is empty | EmptyState: "Nothing listened yet" / "Songs you open show up here." |
+| Loading | the Feed is being fetched and nothing is shown yet | nothing for the first 400 ms (no flash on a fast load), then 3 skeleton cards with the card's shape, so the list doesn't jump when it lands. Filter row shown. |
+| Can't reach, nothing shown | the fetch failed and no list is on screen | EmptyState: "Can't reach Quincy" / "Check your connection, then try again." and a primary button "Try again" (retries now; the skeletons come back). |
+| Can't reach, list shown | a fetch failed while a list is on screen (reload, refresh) | the list stays; a quiet bar under the top bar: "Can't reach Quincy · Showing songs from 14:32" (time of the last successful fetch). No button: the app retries on its own (after 5 s, 10 s, 30 s, then every 60 s, and at once when the browser comes back online or the app returns to the foreground); the bar leaves on the first success. `role="status"`. |
+
+**A card that leaves its filter stays in place** (decided 2026-11-29): marked Listened in "Not listened" (by hand or by opening it), or Not listened in "Listened", the card stays where it is in its new state (Listened dims it) until the filter is chosen again or the Feed reloads. Undo is the same toggle, with no time limit, and a User back from Deezer finds the card where they left it. Rejected: removing it at once with a timed "Undo" bar (undo expires, the list jumps while reading).
+
+**WhatsApp disconnected** (decided 2026-11-30): when WhatsApp ends the link (the bridge reports the logout, ADR-0002), the Feed shows the same quiet bar under the top bar: "WhatsApp disconnected · New songs won't arrive until you pair again". No button in the prototype: pairing runs from the terminal (`mise run bridge`), so the app has no flow to start; the bar stays until pairing succeeds. It keeps the prototype's "No missed link" honest: a silent logout could lose days of songs. The status comes from the server, so when the server can't be reached only the Can't reach bar shows. Drawn now; built when the server exposes the bridge status.
+
+**A refresh never moves the screen** (decided 2026-11-30): no scroll back to the top, no reordering, no visible card removed. New Shares are added above with the scroll anchored, so what the User reads stays put; the "Not listened" count tells them. When the Feed refetches: when the app returns to the foreground and the last successful fetch is more than 30 minutes old (Reddit-like; Instagram's refresh after a few minutes, resetting the screen, was the counter-example). Coming back online only resends what failed (a failed fetch, a "Not saved yet" change), never a Feed that is already fresh. No periodic polling: about 2 Shares a week. Rejected: a "2 new songs ↑" pill (a component for a rare case). Check that iOS Safari anchors the scroll; if not, anchor by hand.
+
+**Can't reach, list shown** follows WhatsApp and Spotify: the list stays readable and reconnecting is automatic (decided 2026-11-29). Rejected: a "Try again" button in the bar (the User would have to watch and retry; Gmail's "Try now" only makes sense beside a countdown). A manual pull-to-refresh is for later, once tested in the installed web app, where the browser may reload the page instead.
