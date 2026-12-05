@@ -1,0 +1,114 @@
+/* Board chrome only: labels around the real components, not part of the app. */
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-gap);
+  max-width: calc(4 * var(--size-card-width) + 3 * var(--space-bar) + 2 * var(--space-screen));
+  margin: 0 auto;
+  padding: var(--space-screen);
+  padding-top: max(var(--space-screen), env(safe-area-inset-top));
+}
+
+.board__header,
+.board__decision {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-body);
+}
+
+.board__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-display);
+  font-weight: 800;
+}
+
+.board__intro,
+.board__question {
+  margin: 0;
+  max-width: 70ch;
+  font-size: var(--size-meta);
+  color: var(--text-secondary);
+}
+
+.board__decision {
+  padding-top: var(--space-card);
+  border-top: 1px solid var(--border-bar);
+}
+
+.board__decision-title {
+  margin: 0;
+  font-size: var(--size-title);
+  font-weight: 500;
+}
+
+.board__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-button-gap);
+}
+
+.board__control {
+  padding: var(--space-button-y) var(--space-button-ghost-x);
+  border-radius: var(--radius-button);
+  border: 1px solid var(--border-bar);
+  background: var(--surface-bar);
+  color: var(--text-primary);
+  font-size: var(--size-label-sm);
+  cursor: pointer;
+}
+
+.board__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-card-width)), 1fr));
+  gap: var(--space-bar);
+  align-items: start;
+}
+
+.board__option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-gap);
+}
+
+.board__option-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sender-row);
+  margin: 0;
+  font-size: var(--size-label);
+  font-weight: 500;
+}
+
+.board__tag {
+  padding: 2px var(--space-sender-row);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--chip-border);
+  background: var(--chip-fill);
+  color: var(--accent-start);
+  font-size: var(--size-micro);
+  font-weight: 500;
+}
+
+.board__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-song-info);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--size-meta-sm);
+  color: var(--text-secondary);
+}
+
+.board__point--pro::before {
+  content: "+ ";
+  color: var(--accent-start);
+}
+
+.board__point--con::before {
+  content: "− ";
+  color: var(--text-muted);
+}
