@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-card-gap);
-  max-width: calc(4 * var(--size-card-width) + 3 * var(--space-bar) + 2 * var(--space-screen));
+  max-width: calc(4 * var(--size-screen-width) + 3 * var(--space-bar) + 2 * var(--space-screen));
   margin: 0 auto;
   padding: var(--space-screen);
   padding-top: max(var(--space-screen), env(safe-area-inset-top));
@@ -61,7 +61,7 @@
 
 .board__options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-card-width)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-screen-width)), 1fr));
   gap: var(--space-bar);
   align-items: start;
 }

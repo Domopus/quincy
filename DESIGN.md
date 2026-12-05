@@ -2,7 +2,7 @@
 
 Source (history): Figma file `xbD2AKVjev41Xr7IjNoe3s`, section "Feed" (97:97): Normal 86:2, Empty — First Run 97:2, Inbox Zero 97:21, extracted 2026-11-15. The file has no Figma variables: the token names below are ours, the values are Figma's. This file wins over Figma; new states are drawn in the `app/` gallery, and Figma only mirrors the code (ADR-0015). Gaps decided in `docs/progress.md` "Frontend". Terms follow `GLOSSARY.md`.
 
-Mobile first, designed at 390×844. Dark theme only for the prototype.
+Mobile first, designed for the developer's phone, a Google Pixel 7a: 412×915 CSS px (decided 2026-12-05; was 390×844, an iPhone, which the prototype's only User doesn't use). Android draws the status bar and gesture bar; the gallery's Pixel frame draws them as estimates until measured on the phone. Dark theme only for the prototype.
 
 Code: the tokens below are CSS variables in `app/src/tokens.css`, the only file with raw values. The gallery is `app/gallery.html` (`mise run gallery`): every card state on fake data, each beside its row from "Card states".
 
@@ -72,7 +72,7 @@ Fonts: Syne ExtraBold (800) for display, DM Sans (optical size 14) for everythin
 
 ### FeedCard
 
-358 wide, radius `card`, clipped, card shadow. Two parts:
+Screen width minus the screen padding (380 on the Pixel 7a; Figma's 358 was for 390), radius `card`, clipped, card shadow. Two parts:
 
 - **Hero** (86): `gradient-hero` under a blurred copy of the cover (blur 16, `bg-app` 55% scrim). Row: thumb 56×56 (`thumb` radius, cover, object-cover) + song info (gap 2, one line each, ellipsis):
   - title (`title`);

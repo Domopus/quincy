@@ -73,7 +73,9 @@
   --space-button-y: 7px;
 
   /* Sizes */
-  --size-card-width: 358px;
+  /* Target device: Google Pixel 7a, 412×915 CSS px (decided 2026-12-05). The card fills the screen minus its padding. */
+  --size-screen-width: 412px;
+  --size-screen-height: 915px;
   --size-hero: 86px;
   --size-thumb: 56px;
   --size-avatar: 20px;
