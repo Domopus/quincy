@@ -112,3 +112,12 @@
   content: "− ";
   color: var(--text-muted);
 }
+
+.board__screen-label {
+  margin: 0;
+  font-size: var(--size-micro);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
