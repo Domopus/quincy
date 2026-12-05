@@ -90,6 +90,17 @@
   /* ? Provisional: to validate with the new tokens. */
   --size-listened-badge: 18px;
   --size-badge-icon: 10px;
+  /* EmptyState (DESIGN.md) and top bar. */
+  --size-empty-icon: 64px;
+  --size-empty-icon-glyph: 32px;
+  --size-empty-body: 300px;
+  --size-top-bar: 56px;
+  --size-bottom-nav: 54px;
+  /* ? Provisional: tab icon, to validate with the new tokens. */
+  --size-tab-icon: 20px;
+  /* ? Provisional: EmptyState gap and top padding, to validate with the new tokens. */
+  --space-empty: 16px;
+  --space-empty-top: 64px;
 
   /* Shadow */
   --shadow-card: 0 2px 3px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.5);

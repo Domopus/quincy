@@ -49,3 +49,6 @@ export interface CardView {
   /** `widestLabel` sizes the button, so a tap never reflows the actions row. */
   toggle: { isDisabled: boolean; label: string; widestLabel: string };
 }
+
+/** The Feed's three filters (DESIGN.md "Filter row"). */
+export type FeedFilter = "notListened" | "listened" | "all";

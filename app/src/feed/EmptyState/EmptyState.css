@@ -1,0 +1,41 @@
+/* EmptyState (DESIGN.md): centred, gap 16. */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-empty);
+  padding-top: var(--space-empty-top);
+  text-align: center;
+}
+
+.empty-state__icon {
+  display: grid;
+  place-items: center;
+  width: var(--size-empty-icon);
+  height: var(--size-empty-icon);
+  border-radius: var(--radius-full);
+  background: var(--gradient-accent-icon);
+  color: var(--on-accent);
+}
+
+.icon--empty {
+  width: var(--size-empty-icon-glyph);
+  height: var(--size-empty-icon-glyph);
+}
+
+.empty-state__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-display);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.empty-state__body {
+  max-width: var(--size-empty-body);
+  margin: 0;
+  font-size: var(--size-body-light);
+  font-weight: 300;
+  color: var(--text-secondary);
+}

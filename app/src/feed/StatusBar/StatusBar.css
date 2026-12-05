@@ -1,0 +1,10 @@
+/* Quiet bar under the top bar (DESIGN.md). It wraps and grows, never an ellipsis. */
+
+.status-bar {
+  margin: 0;
+  padding: var(--space-body) var(--space-screen);
+  background: var(--surface-bar);
+  border-bottom: 1px solid var(--border-bar);
+  font-size: var(--size-meta);
+  color: var(--text-secondary);
+}

@@ -62,10 +62,10 @@ Fonts: Syne ExtraBold (800) for display, DM Sans (optical size 14) for everythin
 
 ## Layout
 
-- **Top bar** (56): wordmark left. No "Add all to queue" (out of the prototype, `product.md`).
+- **Top bar** (56, plus `safe-area-inset-top`): wordmark left (its spec is still open: review fix 18, then the visual identity work). No "Add all to queue" (out of the prototype, `product.md`).
 - **Filter row**, under the top bar: three chips, "Not listened" (default), "Listened", "All". Active chip: `accent-start` 15% fill, 40% border, `accent-start` text; inactive: `ghost-fill`, `ghost-border`, `text-muted`. Not in Figma; added because the glossary's Feed is filterable. "Not listened" carries a count of Not listened Shares, "Not listened · 4", in the chip's own text colour, hidden at 0; the other two chips carry none, since their counts only grow (decided 2026-11-29). No red badge: the count informs, it doesn't press.
 - **Feed**: cards in one column, newest `sent_at` first.
-- **Bottom nav** (54): Feed (2×2 squares icon) and Profile (person icon). Active tab: icon and label both `accent-start` (Figma's Empty and Inbox Zero frames colour the icon `text-muted`: a slip). Profile is a placeholder in the prototype.
+- **Bottom nav** (54, plus `safe-area-inset-bottom`): Feed (2×2 squares icon) and Profile (person icon). Active tab: icon and label both `accent-start` (Figma's Empty and Inbox Zero frames colour the icon `text-muted`: a slip). Profile is a placeholder in the prototype.
 - No drawn status bar: the device draws its own.
 
 ## Components

@@ -1,0 +1,24 @@
+/* Filter row (DESIGN.md). Chip padding reuses the button's; a chip-specific token is part of the new tokens. */
+
+.filter-row {
+  display: flex;
+  gap: var(--space-button-gap);
+  padding: var(--space-hero-row) var(--space-screen) 0;
+}
+
+.filter-row__chip {
+  padding: var(--space-button-y) var(--space-button-ghost-x);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--ghost-border);
+  background: var(--ghost-fill);
+  color: var(--text-muted);
+  font-size: var(--size-label);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-row__chip[aria-pressed="true"] {
+  border-color: var(--chip-border);
+  background: var(--chip-fill);
+  color: var(--accent-start);
+}
