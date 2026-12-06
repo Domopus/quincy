@@ -1,0 +1,54 @@
+/* Direction B "Veilleuse": font and the rules a CSS variable can't carry. Exploration only (directions.ts). */
+@import "@fontsource-variable/nunito/wght.css";
+
+.identity--b {
+  --font-display: "Nunito Variable", sans-serif;
+  --font-body: "Nunito Variable", sans-serif;
+}
+
+/* The loud part: the lamp's light falls from under the top bar onto the Feed. Set on the
+   whole screen, not the content, so it runs behind the bars and filter chips without an edge. */
+.identity--b .feed-screen {
+  background-image: var(--lamp-glow);
+  background-position: 0 var(--size-top-bar);
+  background-repeat: no-repeat;
+}
+
+/* The wordmark's 1090-unit box at 1000 units per em, matched to A's top-bar size. */
+.identity--b .identity__wordmark {
+  height: calc(var(--size-display) * 1.27);
+}
+
+.identity--b .mark--colour {
+  --mark-ink: var(--text-primary);
+  --mark-light: var(--accent-start);
+  --mark-halo: url(#wordmark-b-halo);
+  --mark-icon-halo: url(#app-icon-b-halo);
+  --mark-tile: var(--bg-app);
+}
+
+/* One colour: the halo goes, the dot stays a plain circle; the counter stays open. */
+.identity--b .mark--mono {
+  --mark-ink: var(--text-primary);
+  --mark-light: var(--text-primary);
+  --mark-halo: transparent;
+  --mark-icon-halo: transparent;
+  --mark-tile: var(--bg-app);
+}
+
+.identity--b .mark--reversed {
+  --mark-ink: var(--bg-app);
+  --mark-light: var(--honey-deep);
+  --mark-halo: transparent;
+  --mark-icon-halo: transparent;
+  --mark-tile: var(--text-primary);
+}
+
+/* Android themed icon: the q with an open counter, one flat shape. */
+.identity--b .mark--monochrome {
+  --mark-ink: #fff;
+  --mark-light: transparent;
+  --mark-halo: transparent;
+  --mark-icon-halo: transparent;
+  --mark-tile: transparent;
+}

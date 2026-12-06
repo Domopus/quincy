@@ -1,0 +1,107 @@
+/* Board chrome for the identity directions. The page around the frames keeps the Board's own look;
+   inside .identity, the direction's tokens apply. */
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-body);
+  padding: var(--space-screen);
+  border-radius: var(--radius-card);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.identity__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-display);
+  font-weight: var(--weight-display);
+}
+
+.identity__mechanism {
+  margin: 0;
+  max-width: 70ch;
+  color: var(--text-secondary);
+}
+
+.identity__screens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-bar);
+}
+
+.identity__screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-body);
+  margin: 0;
+}
+
+/* The wordmark in the top bar: the SVG's 990-unit box at 1000 units per em. */
+.identity__wordmark {
+  height: calc(var(--size-display) * 1.15);
+}
+
+.mark-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-body);
+  width: var(--size-screen-width);
+}
+
+.mark-sheet__tile {
+  padding: var(--space-screen);
+  border: 1px solid var(--border-bar);
+  border-radius: var(--radius-thumb);
+  background: var(--mark-tile);
+}
+
+.mark-sheet__row {
+  display: flex;
+  align-items: end;
+  gap: var(--space-bar);
+}
+
+.mark-sheet__wordmark {
+  display: block;
+  width: 100%;
+}
+
+.mark-sheet__wordmark--half {
+  width: 150px;
+}
+
+.mark-sheet__icon {
+  width: 96px;
+  height: 96px;
+}
+
+.mark-sheet__icon--masked {
+  border-radius: 50%;
+}
+
+.mark-sheet__icon--small {
+  width: 48px;
+  height: 48px;
+}
+
+/* Android themed icon: one flat shape on a system tile. */
+.mark-sheet__themed {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #3b4a5e;
+}
+
+.identity {
+  --mark-guide: var(--text-muted);
+}
+
+/* The icon's full square, so a tile the colour of the page still shows its edge. */
+.mark-sheet__icon {
+  outline: 1px dashed var(--border-bar);
+}

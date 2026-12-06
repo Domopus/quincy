@@ -7,6 +7,7 @@ import { StatusBar } from "../../feed/StatusBar/StatusBar";
 import type { FeedFilter } from "../../feed/types";
 import { CARD_ENTRIES, GALLERY_NOW } from "../cardEntries";
 import { PixelFrame } from "../PixelFrame/PixelFrame";
+import { IdentityPanel } from "./identity/IdentityPanel";
 import "./Board.css";
 
 interface ErrorCopy {
@@ -133,6 +134,8 @@ export const Board = () => (
         Open decisions, drawn with the real components. Cards are live: tap the toggle to try them.
       </p>
     </header>
+
+    <IdentityPanel />
 
     <section className="board__decision">
       <h2 className="board__decision-title">3 · Error copy</h2>

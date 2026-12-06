@@ -1,0 +1,48 @@
+/* Direction C "Signalétique": fonts and the rules a CSS variable can't carry. Exploration only (directions.ts). */
+@import "@fontsource-variable/overpass/wght.css";
+@import "@fontsource-variable/overpass-mono/wght.css";
+
+.identity--c {
+  --font-display: "Overpass Variable", sans-serif;
+  --font-body: "Overpass Variable", sans-serif;
+  --font-figures: "Overpass Mono Variable", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Times and counts read like a departure board. */
+.identity--c .feed-card__time,
+.identity--c .filter-row__chip span[aria-hidden] {
+  font-family: var(--font-figures);
+  font-weight: 500;
+}
+
+/* Round 2: at the display size's x-height (×1.3) the plate read as a text highlight; a sign is bigger than the text around it. */
+.identity--c .identity__wordmark {
+  height: calc(var(--size-display) * 1.65);
+}
+
+.identity--c .mark--colour {
+  --mark-ink: var(--on-accent);
+  --mark-plate: var(--cobalt);
+}
+
+/* One colour: the plate in text colour, letters and rim cut out of it. */
+.identity--c .mark--mono {
+  --mark-ink: transparent;
+  --mark-plate: var(--text-primary);
+}
+
+.identity--c .mark--mono .sign-plate__plate {
+  mask: var(--sign-cut);
+}
+
+.identity--c .mark--reversed {
+  --mark-ink: var(--cobalt);
+  --mark-plate: var(--text-primary);
+}
+
+/* Android themed icon: the rim and the q, one flat colour. */
+.identity--c .mark--monochrome {
+  --mark-ink: #fff;
+  --mark-plate: transparent;
+}

@@ -1,0 +1,37 @@
+/* Direction A "Correspondance": fonts and the rules a CSS variable can't carry. Exploration only (directions.ts). */
+@import "@fontsource/alegreya/700.css";
+@import "@fontsource/alegreya-sans/300.css";
+@import "@fontsource/alegreya-sans/400.css";
+@import "@fontsource/alegreya-sans/500.css";
+@import "@fontsource/alegreya-sans/300-italic.css";
+
+.identity--a {
+  --font-display: "Alegreya", serif;
+  --font-body: "Alegreya Sans", sans-serif;
+  /* Lining, tabular figures for times and counts; Alegreya's default figures are old-style. */
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.identity--a .mark--colour {
+  --mark-ink: var(--text-primary);
+  --mark-stroke: var(--ochre);
+  --mark-tile: var(--bg-app);
+}
+
+.identity--a .mark--mono {
+  --mark-ink: var(--text-primary);
+  --mark-stroke: var(--text-primary);
+  --mark-tile: var(--bg-app);
+}
+
+.identity--a .mark--reversed {
+  --mark-ink: var(--on-accent);
+  --mark-stroke: var(--on-accent);
+  --mark-tile: var(--accent-start);
+}
+
+.identity--a .mark--monochrome {
+  --mark-ink: #fff;
+  --mark-stroke: #fff;
+  --mark-tile: transparent;
+}
