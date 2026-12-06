@@ -29,7 +29,7 @@ Dark only: no light mode for the prototype (decided 2026-11-29). Its only User d
 | `ghost-fill` | `rgba(255,255,255,0.05)` | ghost button |
 | `ghost-border` | `rgba(255,255,255,0.08)` | ghost button border, inset top highlights |
 
-Derived: `text-primary` at 70% (artist line) and 40% (time); `accent-start` at 15% (chip fill) and 40% (chip border); `bg-app` at 55% (hero scrim).
+Derived: `text-primary` at 70% (artist line) and 40% (time); `accent-start` at 15% (chip fill), 40% (chip border) and 35% (primary button shadow); `bg-app` at 55% (hero scrim). Computed from their base in `tokens.css` (`color-mix`), so a theme that changes the base changes them too.
 
 Gradients:
 - `gradient-accent`: `accent-start` → `accent-end`, left to right (wordmark "Q", primary button); top to bottom on the avatar; −45° with stops 14.6% / 85.4% on the empty-state icon.
@@ -38,7 +38,7 @@ Gradients:
 
 ### Type
 
-Fonts: Syne ExtraBold (800) for display, DM Sans (optical size 14) for everything else. Line height "normal".
+Fonts: Syne ExtraBold (800, `weight-display`) for display, DM Sans (optical size 14) for everything else. Line height "normal".
 
 | Token | Font | Size | Use |
 |---|---|---|---|

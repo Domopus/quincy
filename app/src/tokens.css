@@ -18,17 +18,6 @@
   --ghost-fill: rgba(255, 255, 255, 0.05);
   --ghost-border: rgba(255, 255, 255, 0.08);
 
-  /* Derived */
-  --text-artist: rgb(242 242 243 / 0.7);
-  --text-time: rgb(242 242 243 / 0.4);
-  --chip-fill: rgb(255 176 32 / 0.15);
-  --chip-border: rgb(255 176 32 / 0.4);
-  --hero-scrim: rgb(11 11 12 / 0.55);
-
-  /* Gradients */
-  --gradient-accent: linear-gradient(90deg, var(--accent-start), var(--accent-end));
-  --gradient-accent-vertical: linear-gradient(180deg, var(--accent-start), var(--accent-end));
-  --gradient-accent-icon: linear-gradient(-45deg, var(--accent-start) 14.6%, var(--accent-end) 85.4%);
   --hero-tint-fallback: #6b4a12;
   --hero-tint-fallback-darker: #3a2808;
   --hero-base: #121110;
@@ -36,6 +25,7 @@
   /* Type */
   --font-display: "Syne", sans-serif;
   --font-body: "DM Sans Variable", sans-serif;
+  --weight-display: 800;
   --opsz-body: "opsz" 14;
   --size-display-lg: 24px;
   --size-display: 22px;
@@ -105,7 +95,24 @@
   /* Shadow */
   --shadow-card: 0 2px 3px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.5);
   --shadow-thumb: 0 4px 16px rgba(0, 0, 0, 0.6);
-  --shadow-button-primary: 0 4px 12px rgba(255, 176, 32, 0.35);
-  --inset-highlight: inset 0 1px 0 var(--ghost-border);
   --inset-highlight-thumb: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Tokens computed from other tokens. A custom property resolves where it is declared, so these are declared
+   again on every themed element ([data-theme], e.g. the Board's identity directions) to follow its base values. */
+:root,
+[data-theme] {
+  /* Derived */
+  --text-artist: color-mix(in srgb, var(--text-primary) 70%, transparent);
+  --text-time: color-mix(in srgb, var(--text-primary) 40%, transparent);
+  --chip-fill: color-mix(in srgb, var(--accent-start) 15%, transparent);
+  --chip-border: color-mix(in srgb, var(--accent-start) 40%, transparent);
+  --hero-scrim: color-mix(in srgb, var(--bg-app) 55%, transparent);
+
+  /* Gradients */
+  --gradient-accent: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  --gradient-accent-vertical: linear-gradient(180deg, var(--accent-start), var(--accent-end));
+  --gradient-accent-icon: linear-gradient(-45deg, var(--accent-start) 14.6%, var(--accent-end) 85.4%);
+  --shadow-button-primary: 0 4px 12px color-mix(in srgb, var(--accent-start) 35%, transparent);
+  --inset-highlight: inset 0 1px 0 var(--ghost-border);
 }
