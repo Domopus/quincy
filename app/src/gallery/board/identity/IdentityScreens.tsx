@@ -32,7 +32,7 @@ interface IdentityScreensProps {
   wordmark: ReactNode;
 }
 
-const FeedFrame = ({ wordmark }: IdentityScreensProps) => {
+export const FeedFrame = ({ wordmark }: IdentityScreensProps) => {
   const [filter, setFilter] = useState<FeedFilter>("notListened");
   return (
     <PixelFrame>
@@ -55,6 +55,33 @@ const FeedFrame = ({ wordmark }: IdentityScreensProps) => {
   );
 };
 
+export const EmptyFrame = ({ wordmark }: IdentityScreensProps) => (
+  <PixelFrame>
+    <FeedScreen wordmark={wordmark}>
+      <EmptyState
+        body="When friends share songs with you on WhatsApp, they'll show up here."
+        title="Nothing here yet"
+      />
+    </FeedScreen>
+  </PixelFrame>
+);
+
+export const CantReachFrame = ({ wordmark }: IdentityScreensProps) => (
+  <PixelFrame>
+    <FeedScreen wordmark={wordmark}>
+      <EmptyState
+        action={
+          <button className="button button--primary" type="button">
+            Try again
+          </button>
+        }
+        body="Your phone or the Quincy server is offline. Quincy keeps trying."
+        title="Can't reach Quincy"
+      />
+    </FeedScreen>
+  </PixelFrame>
+);
+
 /** One direction's screens with the real components: Feed, Empty — First Run, Can't reach (nothing shown). */
 export const IdentityScreens = ({ wordmark }: IdentityScreensProps) => (
   <>
@@ -64,30 +91,11 @@ export const IdentityScreens = ({ wordmark }: IdentityScreensProps) => (
     </figure>
     <figure className="identity__screen">
       <figcaption className="board__screen-label">Empty — First Run</figcaption>
-      <PixelFrame>
-        <FeedScreen wordmark={wordmark}>
-          <EmptyState
-            body="When friends share songs with you on WhatsApp, they'll show up here."
-            title="Nothing here yet"
-          />
-        </FeedScreen>
-      </PixelFrame>
+      <EmptyFrame wordmark={wordmark} />
     </figure>
     <figure className="identity__screen">
       <figcaption className="board__screen-label">Can't reach, nothing shown</figcaption>
-      <PixelFrame>
-        <FeedScreen wordmark={wordmark}>
-          <EmptyState
-            action={
-              <button className="button button--primary" type="button">
-                Try again
-              </button>
-            }
-            body="Your phone or the Quincy server is offline. Quincy keeps trying."
-            title="Can't reach Quincy"
-          />
-        </FeedScreen>
-      </PixelFrame>
+      <CantReachFrame wordmark={wordmark} />
     </figure>
   </>
 );

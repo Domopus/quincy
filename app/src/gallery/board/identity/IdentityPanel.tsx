@@ -2,6 +2,7 @@ import { DirectionA } from "./DirectionA/DirectionA";
 import { DirectionB } from "./DirectionB/DirectionB";
 import { DirectionC } from "./DirectionC/DirectionC";
 import { DIRECTIONS } from "./directions";
+import { IdentityComparison } from "./IdentityComparison";
 import "./IdentityPanel.css";
 
 const findDirection = (id: string) => {
@@ -18,6 +19,8 @@ export const IdentityPanel = () => (
       Type, mark and palette chosen together. Each direction overrides the tokens on its own frames; DESIGN.md is
       untouched until one is chosen. Same content everywhere, hard cases included.
     </p>
+    <h3 className="board__screen-label">Side by side (divergence check)</h3>
+    <IdentityComparison directions={DIRECTIONS} />
     <DirectionA direction={findDirection("a")} />
     <DirectionB direction={findDirection("b")} />
     <DirectionC direction={findDirection("c")} />

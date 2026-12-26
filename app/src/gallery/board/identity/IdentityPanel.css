@@ -105,3 +105,20 @@
 .mark-sheet__icon {
   outline: 1px dashed var(--border-bar);
 }
+
+/* Divergence check: the directions side by side, one row per screen. */
+.identity-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-bar);
+}
+
+.identity-comparison__row {
+  display: flex;
+  align-items: start;
+  gap: var(--space-bar);
+}
+
+.identity-comparison__cell {
+  margin: 0;
+}
