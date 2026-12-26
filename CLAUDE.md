@@ -12,7 +12,7 @@ Mobile app that collects the songs friends share in chat apps (WhatsApp first) i
 
 ## Working rules
 
-- Settle a decision → update the docs in the same turn: `progress.md`, the glossary, an ADR if it's hard to reverse, surprising, and the result of a real trade-off.
+- Settle a decision → record it in the same turn: in an ADR if it's hard to reverse, surprising, and the result of a real trade-off; in `DESIGN.md` if it's about the UI; otherwise in its topic's file. A new term goes in the glossary. `progress.md` changes only if the next step changes.
 - A doc changes in the same commit as the code it describes. When a decision is reversed, mark its ADR `Superseded` — never leave it stale.
 - Don't re-propose a rejected alternative without new facts; the ADR says why it was rejected.
 
