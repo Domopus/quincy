@@ -12,11 +12,11 @@ A Song Item is one recording: the level an ISRC identifies. A remaster, a mix, a
 
 ## Rejected
 
-- **A song in any version (the work)** — one Feed card per song, but no reliable identifier: services rarely expose the ISWC, and MusicBrainz groups versions incompletely and sometimes wrongly (tests of 2026-11-03 in `docs/progress.md`). Grouping would rest on cleaned titles and artists, with more wrong merges, and would still need a rule for which version to open.
+- **A song in any version (the work)** — one Feed card per song, but no reliable identifier: services rarely expose the ISWC, and MusicBrainz groups versions incompletely and sometimes wrongly (tests of 2026-11-03 in `docs/research/matching.md`). Grouping would rest on cleaned titles and artists, with more wrong merges, and would still need a rule for which version to open.
 
 ## Consequences
 
 - The Feed can show two cards for what the User hears as the same song. Grouping them on screen stays possible later without changing identity.
 - Listened stays per recording: listening to the remaster doesn't mark the original.
-- A `metadata` match (no ISRC) must not link two versions of a song; how it tells them apart is still open (version tags, see `docs/progress.md`).
+- A `metadata` match (no ISRC) must not link two versions of a song; how it tells them apart is still open (version tags, see `docs/research/matching.md`).
 - Open, for when albums start: the same rule would make an album Item one edition, the level a UPC identifies (standard and deluxe as two Items).

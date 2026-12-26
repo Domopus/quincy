@@ -4,7 +4,7 @@ Status: Accepted (2026-11-14). Amended same day: `app/` is a web app first, Taur
 
 ## Context
 
-ADR-0001 chose plain folders but left the layout open. The April scaffold (`backend/`, `frontend/`) was built on an old spec. The first code is the server's webhook and the WhatsApp bridge, run for a week to measure real messages (spike A in `docs/progress.md`). Six reference repos were studied on 2026-11-14 (ente, immich, spacedrive, zed, mattermost, atuin).
+ADR-0001 chose plain folders but left the layout open. The April scaffold (`backend/`, `frontend/`) was built on an old spec. The first code is the server's webhook and the WhatsApp bridge, run for a week to measure real messages (spike A in `docs/research/spikes.md`). Six reference repos were studied on 2026-11-14 (ente, immich, spacedrive, zed, mattermost, atuin).
 
 ## Decision
 

@@ -32,7 +32,7 @@ Code and accessibility:
 15. Ghost button text (`text-muted` on `ghost-fill`) is 4.17:1 even on a normal card: use `text-secondary` (7.04:1). `FeedCard.css` ghost rule.
 16. (Done 2026-12-05, plus a fixed-width toggle so a tap doesn't reflow the row.) The actions row has no `flex-wrap`: a Closest version card already overflows at 390 px. Add it; the text link takes its own line.
 17. Hero title, artist and time clamp to 2 lines in `FeedCard.css` (`.feed-card__title, .feed-card__artist, .feed-card__time`); `DESIGN.md` says one line each with an ellipsis. Set `line-clamp: 1`.
-18. Tokens missing from the proposed list: `env(safe-area-inset-top/bottom)` for the bars, a z-index scale, a `:focus-visible` ring, pressed and disabled button states, the wordmark's spec, the Inbox Zero glow's size and position. Chips ~28 px tall: grow the hit area towards 44 with a pseudo-element.
+18. (Partly done, checked 2026-12-26: the bars use the safe areas; no `:focus-visible` ring, pressed state or z-index scale in the CSS yet; the rest not checked.) Tokens missing from the proposed list: `env(safe-area-inset-top/bottom)` for the bars, a z-index scale, a `:focus-visible` ring, pressed and disabled button states, the wordmark's spec, the Inbox Zero glow's size and position. Chips ~28 px tall: grow the hit area towards 44 with a pseudo-element.
 
 ## Decisions for the user (pending)
 

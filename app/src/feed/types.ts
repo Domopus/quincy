@@ -16,7 +16,7 @@ export interface LinkDetails {
 export interface FeedShare {
   /**
    * Another Song of the same piece on the Preferred service, opened when the shared recording is missing.
-   * ? Provisional: how it is stored is open (docs/progress.md, product decision 2).
+   * ? Provisional: how it is stored is open (docs/research/matching.md, product decision 2).
    */
   closestVersion: { title: string; url: string } | null;
   conversation: { kind: "direct" | "group"; name: string | null };

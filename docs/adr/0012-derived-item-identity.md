@@ -4,7 +4,7 @@ Status: Accepted (2026-11-14); amended the same day after a schema review run on
 
 ## Context
 
-ADR-0006 stores an Item as a row. When a match reveals that two Items are the same recording, they must be merged, and a wrong merge needs an undo: `item_merges`, `merged_into` chains, `not_same` pairs, per-field restore (`docs/progress.md`). None of it was ever needed by real data. The 2026-11-10 external review proposed deriving identity instead. ADR-0011 makes that simple: a Song is one recording, which an ISRC identifies.
+ADR-0006 stores an Item as a row. When a match reveals that two Items are the same recording, they must be merged, and a wrong merge needs an undo: `item_merges`, `merged_into` chains, `not_same` pairs, per-field restore (`docs/research/matching.md`). None of it was ever needed by real data. The 2026-11-10 external review proposed deriving identity instead. ADR-0011 makes that simple: a Song is one recording, which an ISRC identifies.
 
 ## Decision
 
@@ -32,4 +32,4 @@ Duplicates are tolerated in the prototype: the Feed shows one card per Share, an
 - A Match's confidence is the row's own; ADR-0006's "weaker of the two rows" rule and `source` anchoring go away.
 - Spotify links read from the Spotify API remain Spotify Content (ADR-0008); IDs taken from a shared link do not. A Spotify `links` row created from the API stores only its ID: no ISRC and no metadata from Spotify (the ISRC stays on the link the search started from). So the row itself holds nothing to expire; the Spotify Content is the Match pointing to it. Exception since ADR-0014 (personal prototype): a shared Spotify link's row holds metadata read from its embed page (`metadata_source` `spotify_embed`, a value to add to the check), which is Spotify Content.
 - **Spotify expiry deferred (decided 2026-11-14).** Only a User whose Preferred service is Spotify makes Quincy search Spotify, and the prototype's only User prefers Deezer, so no Spotify Content exists yet. When the first Spotify User joins, a migration adds a nullable `matches.expires_at`, and a job re-checks Matches before they expire; an expired Match is not served (rerun the matcher on open, else the search link). A `links` row something points to is never deleted, so Listened never blocks the expiry (schema review scenario S7). Until then the schema has no expiry column.
-- Edge-case rules 4 to 8 in `docs/progress.md` (merge triggers, undo, cascades) are closed.
+- Edge-case rules 4 to 8 in `docs/research/matching.md` (merge triggers, undo, cascades) are closed.

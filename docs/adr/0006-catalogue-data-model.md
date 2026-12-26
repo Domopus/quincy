@@ -51,4 +51,4 @@ Spotify rows are Spotify Content: they get an expiry and are re-checked, never k
 
 - Playlists can't be matched as a whole across services; they'd need track-by-track conversion (later).
 - Open: how two items get merged when a match reveals they're the same.
-- Open: display metadata may move from `items` to each `item_links` row with its source (proposed 2026-11-03, see `docs/progress.md`). Until decided, the `items` columns above are not final.
+- Open: display metadata may move from `items` to each `item_links` row with its source (proposed 2026-11-03, see `docs/research/matching.md`). Until decided, the `items` columns above are not final.
