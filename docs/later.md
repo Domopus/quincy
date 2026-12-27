@@ -18,6 +18,8 @@ Review points still worth keeping in mind: the whatsmeow session store is the as
 - **Messenger bridge: mautrix bridgev2 connector route** (raised 2026-11-01, decide when Messenger starts). mautrix-go's bridgev2 splits network connectors (WhatsApp, Messenger via `mautrix-meta`, Signal, Telegram…) from the Matrix connector; Beeper already runs a Matrix connector with no homeserver for its local bridges. A Quincy connector could run mautrix's maintained network connectors and emit the ADR-0009 webhook, giving new sources almost for free. Check first: size of the Matrix-side interface; whether bridgev2's database stores message text (privacy promise); licence (bridge repos believed AGPL-3.0, mautrix-go and whatsmeow MPL-2.0, unverified). Keep plain whatsmeow for the WhatsApp prototype.
 - **A User prefers Spotify.** Expiry of Spotify Content: `research/matching.md`, "Spotify link expiry".
 
+- **Plugin security** (raised 2026-12-27; the user deferred it past the prototype). A stranger's Plugin that reads messages can leak them, and a received message can hijack its prompt; showing the prompt and the accesses isn't enough. Comes back before anyone but the developer writes a Plugin (`product.md` "Direction").
+
 ## When there is time
 
 **Later, product-discovery skill** (raised 2026-11-22): a separate `/skill-scout` run mining `wondelai/skills` `lean-ux` (hypotheses, small experiments, outcomes; ties to `product.md` "Prototype success") and `hooked-ux` (trigger, action, variable reward, investment; fits Share → open → discovery → Listened). Guardrail if used: the habit serves the User, never time in app (no dark patterns). Both are vetted in the design-skill run.

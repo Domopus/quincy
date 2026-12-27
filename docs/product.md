@@ -68,6 +68,18 @@ Out of the prototype: "Add all to queue" and writing to a playlist — no legiti
 
 The horizon, not the prototype's scope: the prototype stays the music Feed. Quincy becomes an assistant that reads the messages a User receives and helps act on them through **Plugins**. Each Plugin brings a prompt for the LLM, optional scripts to run, and a React view in the app. Music sharing is the first Plugin; the Plugin shape is abstracted only when a second one is built, not before.
 
+**Widened by the user on 2026-12-27:** Plugins aren't limited to messages or friends. Still the horizon; the prototype's scope and "Audience" don't change.
+
+1. The User connects one or more applications (through an MCP server, among other ways) and signs in to them.
+2. A prompt acts on what these applications offer.
+3. The result can appear as a card in the User's Feed. Shared songs are the first kind of card; an event invitation to add to a calendar is another.
+4. Anyone can create a Plugin, prompt and card included, through an MCP server Quincy provides. The card is built from Quincy's own design components.
+5. A marketplace suggests Plugins. Each listing shows a description, the applications it asks access to, the prompt it runs and its card.
+
+Prior art, checked 2026-12-27: no product found that combines all of this (`reviews/2026-12-27-0946-prior-art-plugin-feed.md`).
+
+Open: how a card is described (Quincy components only, or free code in an isolated iframe as "Third-party Plugins" below assumes), and how a Plugin written by a stranger is kept from leaking what it reads.
+
 - **Examples given:** suggest a calendar event when friends propose something, with RSVP, a suggested reply and invitations; suggest replies to unanswered messages; User rules such as "upload every photo of this Conversation to Google Photos with the sender's name".
 - **Deterministic first:** code does what it can (APIs, matching); an LLM is asked only when the code is unsure (e.g. a Pink Floyd album take vs its single edit). Repetitive LLM work is turned into code over time, written by the developer, not generated at runtime by the app.
 - **Without an API:** a browser driven from the server (Playwright-style) is the last resort.
