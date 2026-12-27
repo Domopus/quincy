@@ -1,11 +1,11 @@
 /**
- * Spec cards of the three identity directions (visual-identity step 4, plan step 2).
+ * Spec cards of the identity directions (visual-identity step 4, plan step 2).
  * Exploration only: no value here enters tokens.css or DESIGN.md before a direction is chosen (step 7).
  * Colours are written in OKLCH (the source) with their sRGB hex; contrast checked by script on 2026-12-06.
  * Type sizes match today's x-height (DM Sans 0.526 em for text, Syne 0.500 em for display), not today's px.
  */
 
-export type DirectionId = "a" | "b" | "c";
+export type DirectionId = "a" | "b" | "c" | "d";
 
 /** friend (−2) ↔ authority (+2), warm (−2) ↔ cool (+2), classic (−2) ↔ contemporary (+2). */
 interface Axes {
@@ -269,6 +269,80 @@ export const DIRECTIONS: Direction[] = [
     reflexHits: [
       "Blue = trust: kept, because blue is free on the shelf (Proton's violet is 31° away in hue, ΔE2000 21) and cobalt is the real colour of station and road signs.",
       "The plate is the “initial in a rounded square” cliché: kept, because the plate is the mechanism (a sign), and the rim makes it a sign rather than an app tile.",
+    ],
+  },
+  {
+    id: "d",
+    name: "Raccord",
+    mechanism:
+      "One fixed piece, Quincy, and everything you plug in fits onto it. The only colour on screen marks what you decide.",
+    axes: { friendAuthority: -1, warmCool: 1, classicContemporary: 2 },
+    loud: "palette",
+    type: {
+      mode: "single family",
+      display: "Atkinson Hyperlegible Next 800 (titles, wordmark)",
+      body: "Atkinson Hyperlegible Next 300 / 400 / 500",
+      xHeight: { "Atkinson Hyperlegible Next": 0.496 },
+      weightDisplay: 800,
+      figures: "Proportional by default; tnum present and set. ✓ and ≈ are missing: they fall back to another face.",
+      sizes: {
+        "display-lg": 24,
+        display: 22,
+        title: 15,
+        "body-light": 15,
+        label: 12.5,
+        meta: 12.5,
+        "label-sm": 11.5,
+        "meta-sm": 11.5,
+        time: 11.5,
+        message: 11.5,
+        micro: 9.5,
+      },
+    },
+    palette: {
+      // oklch(0.185 0.006 250) graphite, a hint of cool
+      "--bg-app": "#111315",
+      // oklch(0.225 0.007 250)
+      "--surface-bar": "#191c1f",
+      // oklch(0.25 0.008 250)
+      "--surface-card": "#1f2225",
+      // oklch(0.33 0.009 250)
+      "--border-bar": "#32363a",
+      // oklch(0.955 0.004 250)
+      "--text-primary": "#eef0f3",
+      // oklch(0.80 0.008 250)
+      "--text-secondary": "#babec3",
+      // oklch(0.69 0.01 250)
+      "--text-muted": "#979ca1",
+      // The components draw selection (chip, tab) with accent-start: neutral here, selection is not a decision.
+      "--accent-start": "#eef0f3",
+      "--accent-end": "#eef0f3",
+      // oklch(0.86 0.075 230) sky: the User's decisions only (primary buttons) and the mark's stem.
+      "--decision": "#9edbf9",
+      // oklch(0.22 0.04 235)
+      "--on-accent": "#041d2a",
+      "--gradient-accent": "linear-gradient(var(--decision), var(--decision))",
+      "--gradient-accent-vertical": "linear-gradient(var(--text-secondary), var(--text-secondary))",
+      "--gradient-accent-icon": "linear-gradient(var(--text-secondary), var(--text-secondary))",
+      "--shadow-button-primary": "none",
+      "--ghost-fill": "rgb(238 240 243 / 0.05)",
+      "--ghost-border": "rgb(238 240 243 / 0.12)",
+      "--hero-base": "#17191c",
+      "--hero-tint-fallback": "#343a40",
+      "--hero-tint-fallback-darker": "#23272b",
+    },
+    mark: {
+      construction: [
+        "Wordmark: lowercase “quincy” in Atkinson Hyperlegible Next 800, outlined with opentype.js.",
+        "One change: the q is two pieces. The bowl is a closed ring; the stem, with the font's tail, is hollowed to receive it, 56 units (1000 per em) clear. Round 1 cut the bowl open: the small mark read as “cl”. Round 3 thickened the ring to the letters' weight and widened the gap.",
+        "Stem in sky (decision), ring and letters in text-primary. One colour: the gap alone carries the idea.",
+      ],
+      smallMark: "The two-piece q alone, with a straight stem and a 38-unit gap: with the hooked tail it read as “ol”.",
+      appIcon: "Graphite tile (surface-bar), the small mark inside the safe circle, stem in sky. Monochrome: both pieces white, the gap kept.",
+    },
+    reflexHits: [
+      "Near-neutral dark ground with one accent is a common app look: kept because the accent has one job, the User's decisions.",
+      "Sky measured on 2026-12-27: ΔE2000 31.6 from C's cobalt, 13.3 from C's label blue, 18.5 from TikTok's cyan, 37 from Proton's violet.",
     ],
   },
 ];

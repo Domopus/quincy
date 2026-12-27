@@ -1,0 +1,38 @@
+/* Direction D "Raccord": fonts and the rules a CSS variable can't carry. Exploration only (directions.ts). */
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
+
+.identity--d {
+  --font-display: "Atkinson Hyperlegible Next Variable", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A missing cover is not a decision: no sky on it. */
+.identity--d .feed-card__thumb--placeholder {
+  background: var(--gradient-accent-icon);
+}
+
+.identity--d .mark--colour {
+  --mark-ink: var(--text-primary);
+  --mark-stem: var(--decision);
+  --mark-tile: var(--surface-bar);
+}
+
+.identity--d .mark--mono {
+  --mark-ink: var(--text-primary);
+  --mark-stem: var(--text-primary);
+}
+
+.identity--d .mark--reversed {
+  --mark-ink: var(--bg-app);
+  --mark-stem: var(--bg-app);
+  --mark-tile: var(--text-primary);
+}
+
+/* Android themed icon: one flat shape, the gap keeps the two pieces apart. */
+.identity--d .mark--monochrome {
+  --mark-ink: #fff;
+  --mark-stem: #fff;
+  --mark-tile: transparent;
+}

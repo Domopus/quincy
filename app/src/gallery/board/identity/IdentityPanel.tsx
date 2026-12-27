@@ -1,6 +1,7 @@
 import { DirectionA } from "./DirectionA/DirectionA";
 import { DirectionB } from "./DirectionB/DirectionB";
 import { DirectionC } from "./DirectionC/DirectionC";
+import { DirectionD } from "./DirectionD/DirectionD";
 import { DIRECTIONS } from "./directions";
 import { IdentityComparison } from "./IdentityComparison";
 import "./IdentityPanel.css";
@@ -24,5 +25,6 @@ export const IdentityPanel = () => (
     <DirectionA direction={findDirection("a")} />
     <DirectionB direction={findDirection("b")} />
     <DirectionC direction={findDirection("c")} />
+    <DirectionD direction={findDirection("d")} />
   </section>
 );

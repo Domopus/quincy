@@ -3,16 +3,19 @@ import { buildDirectionStyle } from "./buildDirectionStyle";
 import { WordmarkA } from "./DirectionA/WordmarkA";
 import { WordmarkB } from "./DirectionB/WordmarkB";
 import { WordmarkC } from "./DirectionC/WordmarkC";
+import { WordmarkD } from "./DirectionD/WordmarkD";
 import type { Direction } from "./directions";
 import { CantReachFrame, EmptyFrame, FeedFrame } from "./IdentityScreens";
+import { MixedFeedFrame } from "./MixedFeed/MixedFeedFrame";
 
 interface IdentityComparisonProps {
   directions: readonly Direction[];
 }
 
-const WORDMARKS: Record<string, ComponentType<{ className?: string }>> = { a: WordmarkA, b: WordmarkB, c: WordmarkC };
+const WORDMARKS: Record<string, ComponentType<{ className?: string }>> = { a: WordmarkA, b: WordmarkB, c: WordmarkC, d: WordmarkD };
 
 const SCREENS: readonly { label: string; Frame: ComponentType<{ wordmark: ReactNode }> }[] = [
+  { Frame: MixedFeedFrame, label: "Mixed Feed · two Plugins" },
   { Frame: FeedFrame, label: "Feed · Not listened" },
   { Frame: EmptyFrame, label: "Empty — First Run" },
   { Frame: CantReachFrame, label: "Can't reach, nothing shown" },

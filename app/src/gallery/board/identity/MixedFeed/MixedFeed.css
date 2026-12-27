@@ -1,0 +1,42 @@
+/* Exploration only: a Feed fed by two Plugins. Each card is named after its Plugin and source, in every direction. */
+
+.mixed-feed__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-body);
+}
+
+.mixed-feed__origin {
+  display: flex;
+  align-items: center;
+  gap: var(--space-icon-label);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--size-meta-sm);
+}
+
+.mixed-feed__plugin {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.mixed-feed__date {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.mixed-feed__month {
+  color: var(--text-secondary);
+  font-size: var(--size-label-sm);
+  font-weight: 500;
+}
+
+.mixed-feed__day {
+  font-family: var(--font-display);
+  font-size: var(--size-display);
+  font-weight: var(--weight-display);
+  line-height: 1;
+}
