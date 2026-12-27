@@ -26,6 +26,8 @@ Review points still worth keeping in mind: the whatsmeow session store is the as
 
 - **Clock anomaly** of 2026-11-18 (`sent_at` about 50 min after `received_at`): not investigated; look again if the Feed's order seems wrong (`research/spikes.md`).
 
+- **Improve the design skills, then redraw with Opus 5.6** (user's idea, 2026-12-27): run the improved `skill-scout` on `visual-identity` and `ui-design`, then have Opus 5.6 draw from the brief alone, without seeing D (most of the work so far was by Opus 5.5). Comes back: when the user wants another wordmark, or before the next identity work.
+
 ## Working rule proposed (not yet added)
 
 The external review advises against it: an edge-case tree with no stop makes the design grow faster than it closes. Its alternative: "an edge case earns a design rule only if it was seen in real data or the decision is hard to reverse; otherwise it goes to a Later list in one line."
