@@ -16,3 +16,8 @@
   padding: var(--space-screen);
   overflow-y: auto;
 }
+
+/* A long Feed scrolls; without this the cards (overflow: hidden) shrink and cut their buttons. */
+.feed-screen__content > * {
+  flex-shrink: 0;
+}
