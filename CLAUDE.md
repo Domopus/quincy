@@ -7,7 +7,11 @@ Mobile app that collects the songs friends share in chat apps (WhatsApp first) i
 - `docs/progress.md` — where we are and the next step. Read at the start of every session.
 - `GLOSSARY.md` — domain terms. Use these words, not synonyms.
 - `docs/product.md` — product vision; read when a product question comes up.
-- `docs/adr/` — decisions and rejected alternatives; read the ones touching your task.
+- `docs/decisions/` — decisions and rejected alternatives; read the ones touching your task. New records are named `YYYY-MM-DD-HHMM-<slug>.md`; the numbered ones are older and keep their names.
+- `docs/later.md` — deferred work, with what brings it back.
+- `docs/research/` — facts on matching, spikes, streaming APIs and whatsmeow; read before touching the matcher, the catalogue or the bridge.
+- `docs/feed-screen.md`, `docs/visual-identity.md` — how the Feed screen and the identity were decided; read before UI decisions.
+- `docs/reviews/` — dated reviews.
 - `DESIGN.md` — tokens, components and screen states; read before UI work. UI work and any change to `DESIGN.md` go through the global skill `ui-design`; a project hook (`.claude/hooks/require-ui-design.sh`) blocks edits to `DESIGN.md` until the skill is loaded.
 
 ## Working rules
