@@ -1,6 +1,6 @@
 # Identity brief: a new mark for Quincy
 
-**A2 was chosen from this brief on 2026-12-27** (`reviews/2026-12-27-1348-mark-sketches/ideas.md`, "Chosen"). It was finished on 2026-12-28; the character, shelf and constraints below still hold.
+**A2 was chosen from this brief on 2026-12-27** (`reviews/2026-12-27-1348-mark-sketches/ideas.md`, "Chosen"). It was finished and applied to the app on 2026-12-28 (`DESIGN.md` "Mark"); the character, shelf and constraints below still hold.
 
 Written as the only file to draw new marks from (skill `visual-identity`, mark only: type and palette are `keep`, mark is `new`, a **fresh mark** run). Taken from `visual-identity.md` on 2026-12-27.
 

@@ -10,7 +10,8 @@ Mobile app that collects the songs friends share in chat apps (WhatsApp first) i
 - `docs/decisions/` — decisions and rejected alternatives; read the ones touching your task. New records are named `YYYY-MM-DD-HHMM-<slug>.md`; the numbered ones are older and keep their names.
 - `docs/later.md` — deferred work, with what brings it back.
 - `docs/research/` — facts on matching, spikes, streaming APIs and whatsmeow; read before touching the matcher, the catalogue or the bridge.
-- `docs/feed-screen.md`, `docs/visual-identity.md` — how the Feed screen and the identity were decided; read before UI decisions.
+- `docs/feed-screen.md` — how the Feed screen was decided; read before UI decisions.
+- `docs/visual-identity.md` — history of the identity: brief, directions, measurements. Read only to reopen it.
 - `docs/identity-brief.md` — the brief the mark is drawn from: character, shelf, sizes. Read before drawing or changing the mark.
 - `docs/reviews/` — dated reviews.
 - `DESIGN.md` — tokens, components and screen states; read before UI work. UI work and any change to `DESIGN.md` go through the global skill `ui-design`; a project hook (`.claude/hooks/require-ui-design.sh`) blocks edits to `DESIGN.md` until the skill is loaded.
@@ -36,6 +37,7 @@ Mobile app that collects the songs friends share in chat apps (WhatsApp first) i
 - A Song Item is one recording (ISRC level), not the song in any version (ADR-0011).
 - Installable web app first (React, TypeScript, Vite); Tauri wraps it later (ADR-0013).
 - The code is the mock-up: new states are drawn in a gallery page in `app/` from `DESIGN.md` tokens; Figma only mirrors it, code → Figma (ADR-0015).
+- Identity "Raccord": Atkinson Hyperlegible Next, graphite, one sky blue only for what the User decides, the mark A2 (ADR-2026-12-28-1910).
 - Deferred on purpose for the prototype: authorization, token encryption, Tauri-specific features, Spotify Content expiry (until a Spotify User joins, ADR-0012). Not bugs.
 
 ## State of the code

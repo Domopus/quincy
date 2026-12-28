@@ -4,20 +4,19 @@
 
 ## Where we are (2026-12-28)
 
-- **Visual identity:** four directions (A to D) are on the Board, each with its gates (skill `visual-identity`, steps 1 to 5). D is chosen, seen on the phone (2026-12-27): its type and palette are settled. Its mark is replaced by A2, redrawn and finished on 2026-12-28 (Q 1, a wider "i", spacing by eye; the User waived the look on the phone). The Feed screen's remaining work waits for step 7.
+- **Visual identity:** chosen and applied on 2026-12-28 (`DESIGN.md` "Identity", `decisions/2026-12-28-1910-identity-raccord.md`): tokens, font, mark, web manifest and icons. Two defaults wait for the User's word, marked "Assumed" in `DESIGN.md`: the corner radii and the neutral Inbox Zero glow. Not seen on the Pixel 7a since.
 - **Feed screen:** the components and card states are drawn in the gallery on fake data; the screen isn't connected to anything. Of the 8 decisions of the 2026-11-30 review, 1, 2 and 4 are settled; 3, 5, 6, 7 and 8 are pending. The review marks which of its 18 fixes are done.
 - **Server and bridge:** the message webhook and the WhatsApp bridge ran spike A; the account and catalogue tables have their migrations. There is no Feed or Listened endpoint yet.
 
 ## Next steps
 
-1. **Apply the choice (step 7).** The finished mark: `ideas.md`, "Q 1: likeness and gates"; icons in the same folder, `icons/`, word and Q in `source/`. `DESIGN.md` and a record in `decisions/` with the rejected directions, tokens, fonts, web manifest and icons, `theme-color`; the losing directions leave the Board, and `app/marks.html` with `app/src/gallery/marks/` goes. D's mechanism is reworded for A2. Settle with it: where the turning Q is used (the Feed's loading keeps its skeleton cards; candidates in `ideas.md`), type sizes under Android's minimum, the hero artist's and time's contrast (a darker scrim), the shape tokens, chip and tab selection shown by colour alone, the fallback for `✓` and `≈`, and the music note of the empty states. `DESIGN.md` line 3 still points to `progress.md` "Frontend": make it `docs/feed-screen.md`.
-2. **Decision 3, the error copy,** drawn in the chosen identity. Before it, read `reviews/2026-11-30-feed-decisions-review.md`. Recommendation: B (B1 with the shortened B2).
-3. **Decisions 5 to 8, then the review's fixes, the new tokens and the full screen in the gallery.** Fix first: at 200 % text, check the cards again (`visual-identity.md`, "shared bug": the shrinking is fixed, the hero's fixed height isn't). For decision 7, "Search" sits alone on its line on a Closest version card, unless "Not saved yet" shows. The provisional tokens are marked in `app/src/tokens.css`.
-4. **Connect the Feed.** Before it, read the review's "Upstream" section, decision 4's build notes, and gap 1 "Sender name" in `feed-screen.md`: the endpoints, the Contact's name in the webhook, and a server address the phone can reach.
+1. **Decision 3, the error copy,** drawn in the chosen identity. Before it, read `reviews/2026-11-30-feed-decisions-review.md`. Recommendation: B (B1 with the shortened B2).
+2. **Decisions 5 to 8, then the review's fixes, the new tokens and the full screen in the gallery.** At 200 % text nothing clips any more (the hero grows, 2026-12-28), but the avatar and the button icons keep their size, so the initial leaves its disc: size them with the text. For decision 7, "Search" sits alone on its line on a Closest version card, unless "Not saved yet" shows. The provisional tokens are marked in `app/src/tokens.css`.
+3. **Connect the Feed.** Before it, read the review's "Upstream" section, decision 4's build notes, and gap 1 "Sender name" in `feed-screen.md`: the endpoints, the Contact's name in the webhook, and a server address the phone can reach.
 
 ## What blocks them
 
-- How a Closest version is stored is open: settle it before step 4 (`research/matching.md`, product decision 2).
+- How a Closest version is stored is open: settle it before step 3 (`research/matching.md`, product decision 2).
 
 ## Read when needed
 

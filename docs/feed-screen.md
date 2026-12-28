@@ -30,7 +30,7 @@ All four decided; `DESIGN.md` written. Next: build the Feed in `app/` from `DESI
 
 **Light mode: no** (decided 2026-11-29): dark only for the prototype, recorded in `DESIGN.md` "Colour".
 
-**Accent colour: "Ambre"** (decided 2026-11-29, `DESIGN.md` "Colour"). Compared in the gallery against coral and teal, each a full palette (accent + neutrals, since every neutral was indigo-tinted too). Amber won: no streaming service uses it, and dark text on it reaches 10:1. This also fixes two contrast findings: `on-accent` on the gradient (was 2.64–3.49:1) and `text-muted` on the card (was 3.04:1, now 4.70:1).
+**Accent colour: "Ambre"** (replaced on 2026-12-28 by the identity, `decisions/2026-12-28-1910-identity-raccord.md`; decided 2026-11-29, `DESIGN.md` "Colour"). Compared in the gallery against coral and teal, each a full palette (accent + neutrals, since every neutral was indigo-tinted too). Amber won: no streaming service uses it, and dark text on it reaches 10:1. This also fixes two contrast findings: `on-accent` on the gradient (was 2.64–3.49:1) and `text-muted` on the card (was 3.04:1, now 4.70:1).
 
 ## Figma
 

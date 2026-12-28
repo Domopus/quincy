@@ -1,5 +1,7 @@
 # Visual identity
 
+**History since 2026-12-28.** The choice is in `DESIGN.md` "Identity" and `decisions/2026-12-28-1910-identity-raccord.md`. The files named below under `app/src/gallery/board/identity/` are gone: git history, commit `e1262de`.
+
 Working file of the `visual-identity` skill, from the brief to the step 5 gates. Moved from `progress.md` on 2026-12-26, text unchanged; "today" means the app before a direction is chosen. The choice itself goes in `DESIGN.md` and an ADR (skill step 7); then this file is history.
 
 ## Why it started

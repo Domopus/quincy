@@ -26,6 +26,8 @@ Review points still worth keeping in mind: the whatsmeow session store is the as
 
 - **Clock anomaly** of 2026-11-18 (`sent_at` about 50 min after `received_at`): not investigated; look again if the Feed's order seems wrong (`research/spikes.md`).
 
+- **2026-12-28 · The turning Q as a loader** (the User's idea, 2026-12-27; one turn in 1.4 s, a fade under reduced motion, drawing in `reviews/2026-12-27-1348-mark-sketches/a2-round-3.html`). The Feed's loading keeps its skeleton cards. When: a wait with no layout to preview is drawn, first candidates pull to refresh and waiting for a Chat connection.
+
 - **Improve the skill `ui-design` with `skill-scout`** (user's idea, 2026-12-27; `visual-identity` was done that day, the redraw was finished on 2026-12-28). Comes back: before the next UI work.
 
 ## Working rule proposed (not yet added)

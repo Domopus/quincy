@@ -203,7 +203,7 @@ The User agreed to try A with a stem halfway to D's (33, between 30 and 36; the 
 
 **One cut everywhere (User, 2026-12-28):** the app icon, its monochrome version and the turning Q take the word's cut (12). Only the favicon, 16 to 48 px, keeps the wider cut (17), so that it doesn't clog. The User saw different cut widths between the four monochrome samples; measured on their screenshot, all are 21.0 px: light shapes look larger on dark.
 
-**Finished (2026-12-28).** The User waived the look on the Pixel 7a: a browser in mobile mode is enough. Left for step 7: export the PNGs for the manifest.
+**Finished (2026-12-28).** The User waived the look on the Pixel 7a: a browser in mobile mode is enough. Left for step 7: export the PNGs for the manifest. **Done 2026-12-28:** `app/public/icons/`, outlines in `app/src/mark/markPaths.ts`; `marks.html` is gone (git history, commit `e1262de`), so `write-finalists.js` has no target any more.
 
 # What this run taught about the skill
 

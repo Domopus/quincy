@@ -13,7 +13,7 @@ Rejected finding: branching the error copy on `navigator.onLine` (MDN calls it u
 Docs left stale by the decisions:
 1. The state tree (`DESIGN.md` "Feed states") still says "Reconnect WhatsApp banner": rename it "WhatsApp disconnected bar". `product.md` "Easy setup" still promises a push notification and a Reconnect flow: scope that to "when friends join"; the prototype shows the informative bar.
 2. `progress.md` "Closest version" entry still quotes violet-era ratios (7.46:1, "`text-muted` fails at 11px"): with Ambre, `text-secondary` 7.96:1 and `text-muted` 4.70:1 on the card.
-3. `theme-color` in `app/index.html` and `app/gallery.html` is still `#08061a`: use `#18181b` (`surface-bar`, which the top bar touches), not `bg-app`. Add an inline `html { background: #0b0b0c }` against a white flash.
+3. (Done 2026-12-28, with the identity's values: `#191c1f` and `#111315`.) `theme-color` in `app/index.html` and `app/gallery.html` is still `#08061a`: use `#18181b` (`surface-bar`, which the top bar touches), not `bg-app`. Add an inline `html { background: #0b0b0c }` against a white flash.
 
 Spec logic:
 4. New Shares go to their `sent_at` position, not "above": catch-up and history sync deliver old messages late (ADR-0012 sorts on `sent_at`). Keep the scroll anchored on the card being read. No anchoring at scroll offset 0, by spec: at the top, new cards push the list down; say so.
