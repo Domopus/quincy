@@ -24,7 +24,7 @@
 
 .feed-card__hero {
   position: relative;
-  height: var(--size-hero);
+  min-height: var(--size-hero);
   padding: var(--space-card);
   background: linear-gradient(
     180deg,
@@ -59,7 +59,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-hero-row);
-  height: 100%;
+  min-height: calc(var(--size-hero) - 2 * var(--space-card));
 }
 
 .feed-card__thumb-frame {
