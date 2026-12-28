@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
-import { FeedCard } from "../../../../feed/FeedCard/FeedCard";
-import { MusicNoteIcon } from "../../../../feed/FeedCard/MusicNoteIcon";
-import { FeedScreen } from "../../../../feed/FeedScreen/FeedScreen";
-import { GALLERY_NOW } from "../../../cardEntries";
-import { PixelFrame } from "../../../PixelFrame/PixelFrame";
-import { ACCENT_SHARE, LONG_TITLE_SHARE } from "../identityShares";
+import { FeedCard } from "../../../feed/FeedCard/FeedCard";
+import { MusicNoteIcon } from "../../../feed/FeedCard/MusicNoteIcon";
+import { FeedScreen } from "../../../feed/FeedScreen/FeedScreen";
+import { GALLERY_NOW } from "../../cardEntries";
+import { ACCENT_SHARE, LONG_TITLE_SHARE } from "../phoneShares";
 import { CalendarIcon } from "./CalendarIcon";
 import { EventCard } from "./EventCard";
 import "./MixedFeed.css";
@@ -27,17 +26,13 @@ const MixedItem = ({ children, icon, plugin }: MixedItemProps) => (
   </div>
 );
 
-interface MixedFeedProps {
-  wordmark: ReactNode;
-}
-
 const noop = () => undefined;
 
 /** The Feed with cards from two Plugins (brief of 2026-12-27). No filter row: Listened only means something for songs. */
-export const MixedFeedScreen = ({ wordmark }: MixedFeedProps) => {
+export const MixedFeedScreen = () => {
   const songIcon = <MusicNoteIcon className="icon icon--button" />;
   return (
-    <FeedScreen wordmark={wordmark}>
+    <FeedScreen>
       <MixedItem icon={songIcon} plugin="Shared songs">
         <FeedCard isNotSaved={false} now={GALLERY_NOW} onToggleListened={noop} preferred="deezer" share={ACCENT_SHARE} />
       </MixedItem>
@@ -56,9 +51,3 @@ export const MixedFeedScreen = ({ wordmark }: MixedFeedProps) => {
     </FeedScreen>
   );
 };
-
-export const MixedFeedFrame = ({ wordmark }: MixedFeedProps) => (
-  <PixelFrame>
-    <MixedFeedScreen wordmark={wordmark} />
-  </PixelFrame>
-);
