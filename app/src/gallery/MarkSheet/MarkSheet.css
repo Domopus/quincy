@@ -1,0 +1,53 @@
+/* Gallery chrome only: tiles around the mark, not part of the app. */
+
+.mark-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-body);
+}
+
+.mark-sheet__label {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--size-label-sm);
+}
+
+.mark-sheet__tile {
+  flex: 1;
+  padding: var(--space-screen);
+  border: 1px solid var(--border-bar);
+  border-radius: var(--radius-thumb);
+  background: var(--surface-bar);
+  color: var(--text-primary);
+}
+
+.mark-sheet__tile--reversed {
+  background: var(--text-primary);
+  color: var(--bg-app);
+}
+
+.mark-sheet__row {
+  display: flex;
+  align-items: end;
+  gap: var(--space-bar);
+}
+
+.mark-sheet__wordmark {
+  display: block;
+  width: 100%;
+}
+
+.mark-sheet__icon {
+  width: 96px;
+  height: 96px;
+}
+
+.mark-sheet__icon--masked {
+  border-radius: 50%;
+}
+
+/* Android themed icon: the system tints the flat shape and draws its own tile. */
+.mark-sheet__icon--themed {
+  border-radius: 50%;
+  background: #b9cbe0;
+}

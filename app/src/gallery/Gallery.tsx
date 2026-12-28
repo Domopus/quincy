@@ -2,8 +2,9 @@ import { useState } from "react";
 import { FeedCard } from "../feed/FeedCard/FeedCard";
 import { CARD_ENTRIES, GALLERY_NOW } from "./cardEntries";
 import "./Gallery.css";
+import { MarkSheet } from "./MarkSheet/MarkSheet";
 
-/** Every FeedCard state on fake data, beside its DESIGN.md row (ADR-0015). */
+/** The mark, then every FeedCard state on fake data, beside its DESIGN.md row (ADR-0015). */
 export const Gallery = () => {
   const [listenedIds, setListenedIds] = useState(
     () => new Set(CARD_ENTRIES.filter((entry) => entry.share.isListened).map((entry) => entry.share.id)),
@@ -19,6 +20,8 @@ export const Gallery = () => {
 
   return (
     <main className="gallery">
+      <h1 className="gallery__title">Mark</h1>
+      <MarkSheet />
       <h1 className="gallery__title">FeedCard states</h1>
       {CARD_ENTRIES.map((entry) => (
         <section className="gallery__entry" key={entry.share.id} data-state={entry.state}>
