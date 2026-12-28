@@ -10,15 +10,14 @@
 
 ## Next steps
 
-1. **Fix the skill `visual-identity`** from `reviews/2026-12-27-1348-mark-sketches/ideas.md`, "What this run taught about the skill".
-2. **Apply the choice (step 7).** The finished mark: `ideas.md`, "Q 1: likeness and gates"; icons in the same folder, `icons/`, word and Q in `source/`. `DESIGN.md` and a record in `decisions/` with the rejected directions, tokens, fonts, web manifest and icons, `theme-color`; the losing directions leave the Board, and `app/marks.html` with `app/src/gallery/marks/` goes. D's mechanism is reworded for A2. Settle with it: where the turning Q is used (the Feed's loading keeps its skeleton cards; candidates in `ideas.md`), type sizes under Android's minimum, the hero artist's and time's contrast (a darker scrim), the shape tokens, chip and tab selection shown by colour alone, the fallback for `✓` and `≈`, and the music note of the empty states. `DESIGN.md` line 3 still points to `progress.md` "Frontend": make it `docs/feed-screen.md`.
-3. **Decision 3, the error copy,** drawn in the chosen identity. Before it, read `reviews/2026-11-30-feed-decisions-review.md`. Recommendation: B (B1 with the shortened B2).
-4. **Decisions 5 to 8, then the review's fixes, the new tokens and the full screen in the gallery.** Fix first: at 200 % text, check the cards again (`visual-identity.md`, "shared bug": the shrinking is fixed, the hero's fixed height isn't). For decision 7, "Search" sits alone on its line on a Closest version card, unless "Not saved yet" shows. The provisional tokens are marked in `app/src/tokens.css`.
-5. **Connect the Feed.** Before it, read the review's "Upstream" section, decision 4's build notes, and gap 1 "Sender name" in `feed-screen.md`: the endpoints, the Contact's name in the webhook, and a server address the phone can reach.
+1. **Apply the choice (step 7).** The finished mark: `ideas.md`, "Q 1: likeness and gates"; icons in the same folder, `icons/`, word and Q in `source/`. `DESIGN.md` and a record in `decisions/` with the rejected directions, tokens, fonts, web manifest and icons, `theme-color`; the losing directions leave the Board, and `app/marks.html` with `app/src/gallery/marks/` goes. D's mechanism is reworded for A2. Settle with it: where the turning Q is used (the Feed's loading keeps its skeleton cards; candidates in `ideas.md`), type sizes under Android's minimum, the hero artist's and time's contrast (a darker scrim), the shape tokens, chip and tab selection shown by colour alone, the fallback for `✓` and `≈`, and the music note of the empty states. `DESIGN.md` line 3 still points to `progress.md` "Frontend": make it `docs/feed-screen.md`.
+2. **Decision 3, the error copy,** drawn in the chosen identity. Before it, read `reviews/2026-11-30-feed-decisions-review.md`. Recommendation: B (B1 with the shortened B2).
+3. **Decisions 5 to 8, then the review's fixes, the new tokens and the full screen in the gallery.** Fix first: at 200 % text, check the cards again (`visual-identity.md`, "shared bug": the shrinking is fixed, the hero's fixed height isn't). For decision 7, "Search" sits alone on its line on a Closest version card, unless "Not saved yet" shows. The provisional tokens are marked in `app/src/tokens.css`.
+4. **Connect the Feed.** Before it, read the review's "Upstream" section, decision 4's build notes, and gap 1 "Sender name" in `feed-screen.md`: the endpoints, the Contact's name in the webhook, and a server address the phone can reach.
 
 ## What blocks them
 
-- How a Closest version is stored is open: settle it before step 5 (`research/matching.md`, product decision 2).
+- How a Closest version is stored is open: settle it before step 4 (`research/matching.md`, product decision 2).
 
 ## Read when needed
 

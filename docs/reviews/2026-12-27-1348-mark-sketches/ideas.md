@@ -207,7 +207,7 @@ The User agreed to try A with a stem halfway to D's (33, between 30 and 36; the 
 
 # What this run taught about the skill
 
-First real run of `MARK.md` "Explore" and "Choose". To carry into the skill:
+First real run of `MARK.md` "Explore" and "Choose". Carried into the skill on 2026-12-28:
 
 - **Worked:** the User's cold reading before any explanation (it found the tuning forks, KEXP, Orah); keeping the current mark closed; a second sheet drawn from the leads instead of polishing average sketches; the real Feed and home screen, which cut four marks to two.
 - **Didn't:** the likeness search came after the finalists and by text only, so Qobuz, the closest mark and in the same trade, was found last. Look at images, starting with the brands of the same trade and same initial, before drawing finalists.
