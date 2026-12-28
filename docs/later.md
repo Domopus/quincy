@@ -26,7 +26,7 @@ Review points still worth keeping in mind: the whatsmeow session store is the as
 
 - **Clock anomaly** of 2026-11-18 (`sent_at` about 50 min after `received_at`): not investigated; look again if the Feed's order seems wrong (`research/spikes.md`).
 
-- **Improve the design skills, then redraw with Opus 5.6** (user's idea, 2026-12-27): run the improved `skill-scout` on `visual-identity` and `ui-design`, then have Opus 5.6 draw from the brief alone, without seeing D (most of the work so far was by Opus 5.5). Comes back: when the user wants another wordmark, or before the next identity work.
+- **Improve the skill `ui-design` with `skill-scout`** (user's idea, 2026-12-27; `visual-identity` was done that day, the redraw is in `progress.md`, step 1). Comes back: before the next UI work.
 
 ## Working rule proposed (not yet added)
 
