@@ -11,6 +11,7 @@ Mobile app that collects the songs friends share in chat apps (WhatsApp first) i
 - `docs/later.md` — deferred work, with what brings it back.
 - `docs/research/` — facts on matching, spikes, streaming APIs and whatsmeow; read before touching the matcher, the catalogue or the bridge.
 - `docs/feed-screen.md`, `docs/visual-identity.md` — how the Feed screen and the identity were decided; read before UI decisions.
+- `docs/identity-brief.md` — the brief the mark is drawn from: character, shelf, sizes. Read before drawing or changing the mark.
 - `docs/reviews/` — dated reviews.
 - `DESIGN.md` — tokens, components and screen states; read before UI work. UI work and any change to `DESIGN.md` go through the global skill `ui-design`; a project hook (`.claude/hooks/require-ui-design.sh`) blocks edits to `DESIGN.md` until the skill is loaded.
 
