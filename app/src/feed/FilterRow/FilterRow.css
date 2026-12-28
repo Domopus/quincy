@@ -20,5 +20,5 @@
 .filter-row__chip[aria-pressed="true"] {
   border-color: var(--chip-border);
   background: var(--chip-fill);
-  color: var(--accent-start);
+  color: var(--text-primary);
 }

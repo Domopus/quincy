@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { MusicNoteIcon } from "../FeedCard/MusicNoteIcon";
+import { QMark } from "../../mark/QMark";
 import "./EmptyState.css";
 
 interface EmptyStateProps {
@@ -9,12 +9,10 @@ interface EmptyStateProps {
   title: string;
 }
 
-/** DESIGN.md "EmptyState": icon circle, title, body, centred. */
+/** DESIGN.md "EmptyState": the Q, title, body, centred. */
 export const EmptyState = ({ action, body, title }: EmptyStateProps) => (
   <section className="empty-state">
-    <span className="empty-state__icon" aria-hidden="true">
-      <MusicNoteIcon className="icon icon--empty" />
-    </span>
+    <QMark className="empty-state__mark" />
     <h2 className="empty-state__title">{title}</h2>
     <p className="empty-state__body">{body}</p>
     {action}

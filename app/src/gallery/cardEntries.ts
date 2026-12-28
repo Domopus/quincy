@@ -44,7 +44,7 @@ export const CARD_ENTRIES: CardEntry[] = [
   },
   {
     share: { ...baseShare, id: "s2", isListened: true, sentAt: minutesAgo(180) },
-    spec: "a listened row on that link · as Normal, but only the cover dims (thumb grey 50%, opacity 0.8; glow grey 100%, opacity 0.35; neutral hero gradient), a check on the thumb; “✓ Listened” after the time; text and buttons at full tokens · “Mark as not listened”",
+    spec: "a listened row on that link · as Normal, but only the cover dims (thumb grey 50%, opacity 0.8; glow grey 100%, opacity 0.35; neutral hero gradient), a check on the thumb; a check and “Listened” after the time; text and buttons at full tokens · “Mark as not listened”",
     state: "Listened",
   },
   {
@@ -69,7 +69,7 @@ export const CARD_ENTRIES: CardEntry[] = [
       message: "best track of the album imo",
       sentAt: minutesAgo(45),
     },
-    spec: "The shared recording is missing on Deezer, another Song of the same piece is there · hero keeps the shared title and artist · “≈ On Deezer: <Closest version title>” (text-secondary, up to two lines, then ellipsis) above the actions · “Open closest version” opens it, Listened goes on it · toggle · text link “Search”",
+    spec: "The shared recording is missing on Deezer, another Song of the same piece is there · hero keeps the shared title and artist · an “≈” icon and “On Deezer: <Closest version title>” (text-secondary, up to two lines, then ellipsis) above the actions · “Open closest version” opens it, Listened goes on it · toggle · text link “Search”",
     state: "Closest version",
   },
   {

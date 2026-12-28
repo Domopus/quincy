@@ -43,7 +43,7 @@ export const buildCardView = ({ preferred, share }: BuildCardViewParams): CardVi
   if (share.closestVersion !== null && !hasSameSong({ preferred, share }) && share.link.title !== null) {
     return {
       ...shown,
-      closestNote: `≈ On ${SERVICE_NAMES[preferred]}: ${share.closestVersion.title}`,
+      closestNote: `On ${SERVICE_NAMES[preferred]}: ${share.closestVersion.title}`,
       primary: { href: share.closestVersion.url, label: "Open closest version" },
       secondary: {
         href: buildSearchUrl({ artist: share.link.artist, service: preferred, title: share.link.title }),

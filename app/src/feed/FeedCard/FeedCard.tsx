@@ -1,4 +1,5 @@
 import type { FeedShare, Service } from "../types";
+import { ApproxIcon } from "./ApproxIcon";
 import { buildCardView } from "./buildCardView";
 import { buildSenderLine } from "./buildSenderLine";
 import { CheckIcon } from "./CheckIcon";
@@ -49,7 +50,12 @@ export const FeedCard = ({ isNotSaved, now, onToggleListened, preferred, share }
             {view.artist !== null && <p className="feed-card__artist">{view.artist}</p>}
             <p className="feed-card__time">
               {time}
-              {view.isListened && " · ✓ Listened"}
+              {view.isListened && (
+                <>
+                  {" · "}
+                  <CheckIcon className="icon icon--inline" /> Listened
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -68,7 +74,11 @@ export const FeedCard = ({ isNotSaved, now, onToggleListened, preferred, share }
           )}
         </p>
         {share.message !== null && <p className="feed-card__message">“{share.message}”</p>}
-        {view.closestNote !== null && <p className="feed-card__closest-note">{view.closestNote}</p>}
+        {view.closestNote !== null && (
+          <p className="feed-card__closest-note">
+            <ApproxIcon className="icon icon--inline" /> {view.closestNote}
+          </p>
+        )}
         <div className="feed-card__actions">
           <a className="button button--primary" href={view.primary.href} target="_blank" rel="noreferrer">
             <PlayIcon />

@@ -9,14 +9,12 @@ interface FeedScreenProps {
   children: ReactNode;
   /** The filter row; hidden on Empty — First Run. */
   filters?: ReactNode;
-  /** Replaces the top bar's wordmark (identity directions on the Board). */
-  wordmark?: ReactNode;
 }
 
 /** The Feed screen's frame (DESIGN.md "Layout"): top bar, bar, filter row, content, bottom nav. */
-export const FeedScreen = ({ bar, children, filters, wordmark }: FeedScreenProps) => (
+export const FeedScreen = ({ bar, children, filters }: FeedScreenProps) => (
   <div className="feed-screen">
-    <TopBar wordmark={wordmark} />
+    <TopBar />
     {bar}
     {filters}
     <main className="feed-screen__content">{children}</main>

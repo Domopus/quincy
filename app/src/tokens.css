@@ -5,39 +5,41 @@
   color-scheme: dark;
 
   /* Colour */
-  --bg-app: #0b0b0c;
-  --surface-bar: #18181b;
-  --border-bar: #2a2a2e;
-  --surface-card: rgba(23, 23, 26, 0.86);
-  --text-primary: #f2f2f3;
-  --text-secondary: #ababb2;
-  --text-muted: #818189;
-  --accent-start: #ffb020;
-  --accent-end: #ffd25e;
-  --on-accent: #1a1204;
-  --ghost-fill: rgba(255, 255, 255, 0.05);
-  --ghost-border: rgba(255, 255, 255, 0.08);
+  --bg-app: #111315;
+  --surface-bar: #191c1f;
+  --border-bar: #32363a;
+  --surface-card: #1f2225;
+  --text-primary: #eef0f3;
+  --text-secondary: #babec3;
+  --text-muted: #979ca1;
+  /* Sky: what the User decides, nothing else. */
+  --decision: #9edbf9;
+  --on-decision: #041d2a;
+  /* Shapes that stand in for something: avatar, missing cover. */
+  --neutral-fill: #babec3;
+  --on-neutral: #111315;
+  --ghost-fill: rgb(238 240 243 / 0.05);
+  --ghost-border: rgb(238 240 243 / 0.12);
 
-  --hero-tint-fallback: #6b4a12;
-  --hero-tint-fallback-darker: #3a2808;
-  --hero-base: #121110;
+  --hero-tint-fallback: #343a40;
+  --hero-tint-fallback-darker: #23272b;
+  --hero-base: #17191c;
 
   /* Type */
-  --font-display: "Syne", sans-serif;
-  --font-body: "DM Sans Variable", sans-serif;
+  --font-display: "Atkinson Hyperlegible Next Variable", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", sans-serif;
   --weight-display: 800;
-  --opsz-body: "opsz" 14;
   --size-display-lg: 24px;
   --size-display: 22px;
-  --size-title: 14px;
-  --size-body-light: 14px;
-  --size-label: 12px;
-  --size-meta: 12px;
-  --size-label-sm: 11px;
-  --size-meta-sm: 11px;
-  --size-time: 11px;
-  --size-message: 11px;
-  --size-micro: 9px;
+  --size-title: 15px;
+  --size-body-light: 15px;
+  --size-label: 12.5px;
+  --size-meta: 12.5px;
+  --size-label-sm: 11.5px;
+  --size-meta-sm: 11.5px;
+  --size-time: 11.5px;
+  --size-message: 12px;
+  --size-micro: 11px;
 
   /* Radius */
   --radius-full: 999px;
@@ -81,10 +83,10 @@
   --size-listened-badge: 18px;
   --size-badge-icon: 10px;
   /* EmptyState (DESIGN.md) and top bar. */
-  --size-empty-icon: 64px;
-  --size-empty-icon-glyph: 32px;
+  --size-empty-mark: 64px;
   --size-empty-body: 300px;
   --size-top-bar: 56px;
+  --size-wordmark: 32px;
   --size-bottom-nav: 54px;
   /* ? Provisional: tab icon, to validate with the new tokens. */
   --size-tab-icon: 20px;
@@ -96,23 +98,11 @@
   --shadow-card: 0 2px 3px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.5);
   --shadow-thumb: 0 4px 16px rgba(0, 0, 0, 0.6);
   --inset-highlight-thumb: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-/* Tokens computed from other tokens. A custom property resolves where it is declared, so these are declared
-   again on every themed element ([data-theme], e.g. the Board's identity directions) to follow its base values. */
-:root,
-[data-theme] {
-  /* Derived */
-  --text-artist: color-mix(in srgb, var(--text-primary) 70%, transparent);
-  --text-time: color-mix(in srgb, var(--text-primary) 40%, transparent);
-  --chip-fill: color-mix(in srgb, var(--accent-start) 15%, transparent);
-  --chip-border: color-mix(in srgb, var(--accent-start) 40%, transparent);
-  --hero-scrim: color-mix(in srgb, var(--bg-app) 55%, transparent);
-
-  /* Gradients */
-  --gradient-accent: linear-gradient(90deg, var(--accent-start), var(--accent-end));
-  --gradient-accent-vertical: linear-gradient(180deg, var(--accent-start), var(--accent-end));
-  --gradient-accent-icon: linear-gradient(-45deg, var(--accent-start) 14.6%, var(--accent-end) 85.4%);
-  --shadow-button-primary: 0 4px 12px color-mix(in srgb, var(--accent-start) 35%, transparent);
   --inset-highlight: inset 0 1px 0 var(--ghost-border);
+
+  /* Derived */
+  --chip-fill: color-mix(in srgb, var(--text-primary) 15%, transparent);
+  --chip-border: var(--text-primary);
+  /* 76 %: the artist and time stay above 4.5:1 even over a white cover (DESIGN.md "Colour"). */
+  --hero-scrim: color-mix(in srgb, var(--bg-app) 76%, transparent);
 }

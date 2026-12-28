@@ -94,8 +94,8 @@
 .feed-card__thumb--placeholder {
   display: grid;
   place-items: center;
-  background: var(--gradient-accent);
-  color: var(--on-accent);
+  background: var(--neutral-fill);
+  color: var(--on-neutral);
 }
 
 .feed-card__song {
@@ -125,13 +125,13 @@
 .feed-card__artist {
   font-size: var(--size-meta);
   font-weight: 400;
-  color: var(--text-artist);
+  color: var(--text-secondary);
 }
 
 .feed-card__time {
   font-size: var(--size-time);
   font-weight: 300;
-  color: var(--text-time);
+  color: var(--text-secondary);
 }
 
 /* Body */
@@ -160,8 +160,8 @@
   width: var(--size-avatar);
   height: var(--size-avatar);
   border-radius: var(--radius-full);
-  background: var(--gradient-accent-vertical);
-  color: var(--on-accent);
+  background: var(--neutral-fill);
+  color: var(--on-neutral);
   font-size: var(--size-micro);
   font-weight: 500;
 }
@@ -248,11 +248,10 @@
 
 .button--primary {
   padding-inline: var(--space-button-primary-x);
-  background: var(--gradient-accent);
-  color: var(--on-accent);
+  background: var(--decision);
+  color: var(--on-decision);
   font-size: var(--size-label-sm);
   font-weight: 500;
-  box-shadow: var(--shadow-button-primary);
 }
 
 .button--ghost {
@@ -296,6 +295,13 @@
 .icon--badge {
   width: var(--size-badge-icon);
   height: var(--size-badge-icon);
+}
+
+/* Beside text: the check of "Listened", the "≈" of the Closest version note (the font has neither). */
+.icon--inline {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
 }
 
 .icon--avatar {

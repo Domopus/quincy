@@ -14,7 +14,7 @@ interface FilterRowProps {
   onSelect: (filter: FeedFilter) => void;
 }
 
-/** DESIGN.md "Filter row": three chips, the active one in amber. */
+/** DESIGN.md "Filter row": three chips, the active one outlined. */
 export const FilterRow = ({ active, notListenedCount, onSelect }: FilterRowProps) => (
   <nav className="filter-row" aria-label="Filter songs">
     {FILTERS.map((filter) => {

@@ -22,7 +22,7 @@
 }
 
 .bottom-nav__tab[aria-current="page"] {
-  color: var(--accent-start);
+  color: var(--text-primary);
 }
 
 .bottom-nav__icon {

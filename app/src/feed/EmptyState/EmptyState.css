@@ -9,19 +9,10 @@
   text-align: center;
 }
 
-.empty-state__icon {
-  display: grid;
-  place-items: center;
-  width: var(--size-empty-icon);
-  height: var(--size-empty-icon);
-  border-radius: var(--radius-full);
-  background: var(--gradient-accent-icon);
-  color: var(--on-accent);
-}
-
-.icon--empty {
-  width: var(--size-empty-icon-glyph);
-  height: var(--size-empty-icon-glyph);
+.empty-state__mark {
+  width: var(--size-empty-mark);
+  height: var(--size-empty-mark);
+  color: var(--text-secondary);
 }
 
 .empty-state__title {
